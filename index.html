@@ -3,14 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CutBlend Production Studio</title>
+    <title>
+      CutBlend — Production Studio | Avant-Garde Web &amp; Digital Products
+    </title>
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Editorial Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <!-- Anime.js v4 -->
     <script src="https://cdn.jsdelivr.net/npm/animejs@4.0.0/lib/anime.iife.min.js"></script>
     <script>
       tailwind.config = {
@@ -71,6 +76,24 @@
         z-index: 60;
         opacity: 0.04;
         background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      }
+
+      /* Upgrade #4: Interactive Cinema Preloader Slate */
+      #cinema-preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        background: #080808;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        clip-path: inset(0% 0% 0% 0%);
+        transition: clip-path 0.65s cubic-bezier(0.76, 0, 0.24, 1);
+      }
+      #cinema-preloader.is-done {
+        clip-path: inset(0% 0% 100% 0%);
+        pointer-events: none;
       }
 
       /* Custom Architectural Cursor (Desktop only) */
@@ -244,12 +267,88 @@
         transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
           color 0.35s ease;
       }
+
+      /* Upgrade #7: Mobile Horizontal Snap-Carousel for Projects */
+      @media (max-width: 767px) {
+        #projects-grid {
+          display: flex;
+          overflow-x: auto;
+          scroll-snap-type: x mandatory;
+          gap: 1rem;
+          padding-bottom: 0.75rem;
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: none;
+        }
+        #projects-grid::-webkit-scrollbar {
+          display: none;
+        }
+        #projects-grid > article {
+          flex: 0 0 86%;
+          scroll-snap-align: center;
+        }
+      }
+
+      /* Upgrade #8: Auto-hiding Quick Contact Pill on Mobile */
+      #quick-contact-pill {
+        transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.25s ease;
+      }
+      #quick-contact-pill.is-hidden {
+        transform: translate(-50%, 140%);
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      /* Upgrade #9: Spotlight Radial Border Reveal */
+      .spotlight-card {
+        position: relative;
+      }
+      .spotlight-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        background: radial-gradient(
+          340px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+          rgba(19, 176, 244, 0.14),
+          transparent 62%
+        );
+        z-index: 1;
+      }
+      .spotlight-card:hover::before,
+      .spotlight-card:active::before {
+        opacity: 1;
+      }
     </style>
   </head>
   <body class="bg-obsidian text-ivory antialiased studio-grid">
     <div class="film-grain"></div>
     <div id="cursor" class="custom-cursor hidden md:block"></div>
     <div id="cursor-dot" class="custom-cursor-dot hidden md:block"></div>
+
+    <!-- Upgrade #4: Interactive Cinema Preloader Slate -->
+    <div id="cinema-preloader" aria-hidden="true">
+      <div
+        class="font-mono text-[10px] tracking-[0.35em] text-gold uppercase mb-5"
+      >
+        CUTBLEND // INITIALIZING
+      </div>
+      <div
+        class="font-display font-bold text-6xl sm:text-8xl tracking-tight text-ivory leading-none"
+      >
+        <span id="preloader-count">00</span
+        ><span class="text-gold text-3xl sm:text-5xl align-top">%</span>
+      </div>
+      <div class="w-48 sm:w-64 h-[2px] bg-antique/30 mt-7 overflow-hidden">
+        <div
+          id="preloader-bar"
+          class="h-full bg-gold transition-all duration-75"
+          style="width: 0%"
+        ></div>
+      </div>
+    </div>
 
     <!-- Top Scroll Progress Line -->
     <div
@@ -268,21 +367,26 @@
       <span id="hud-pct" class="text-gold">00%</span>
     </div>
 
-    <!-- Minimal Architectural Navbar aa-->
+    <!-- Minimal Architectural Navbar -->
     <header
       class="fixed top-0 inset-x-0 z-50 bg-obsidian/80 backdrop-blur-lg border-b border-antique/25"
     >
       <div
-        class="max-w-[1440px] mx-auto px-6 md:px-10 h-20 flex items-center justify-between"
+        class="max-w-[1440px] mx-auto px-6 md:px-10 h-20 flex items-center justify-between gap-4"
       >
-        <a href="#top" class="flex items-center gap-3.5 group hover-target">
+        <!-- Wider CutBlend.PNG Logo Container -->
+        <a
+          href="#top"
+          class="flex items-center gap-3.5 group hover-target shrink-0"
+        >
           <div
             class="relative p-[2px] border border-antique/70 group-hover:border-gold transition-colors"
           >
             <img
-              src="CutBlendLogo.png"
+              src="CutBlend.PNG"
               alt="CutBlend Logo"
               class="h-9 w-auto object-contain block px-1"
+              onerror="this.style.display='none';"
             />
           </div>
           <div class="flex flex-col leading-none">
@@ -298,7 +402,7 @@
         </a>
 
         <nav
-          class="hidden md:flex items-center gap-9 font-mono text-[11px] tracking-[0.2em] uppercase text-ivory/75"
+          class="hidden md:flex items-center gap-7 lg:gap-9 font-mono text-[11px] tracking-[0.2em] uppercase text-ivory/75"
         >
           <a href="#work" class="hover:text-gold transition-colors hover-target"
             >01. Work</a
@@ -318,6 +422,15 @@
             class="hover:text-gold transition-colors hover-target"
             >04. Track Record</a
           >
+          <!-- Upgrade #2: Opt-in SFX Toggle (Desktop) -->
+          <button
+            id="sound-toggle"
+            type="button"
+            class="sound-toggle-btn hover-target flex items-center gap-2 px-3 py-1.5 border border-antique/50 text-[10px] tracking-[0.16em] text-ivory/70 hover:border-gold hover:text-gold transition-colors"
+          >
+            <span class="sound-dot w-1.5 h-1.5 rounded-full bg-muted"></span>
+            <span class="sound-label">SFX OFF</span>
+          </button>
           <a
             href="#contact"
             class="px-5 py-2.5 border border-gold text-gold hover:bg-gold hover:text-obsidian transition-colors font-display font-semibold tracking-[0.18em] hover-target"
@@ -326,25 +439,37 @@
           </a>
         </nav>
 
-        <button
-          id="mobile-menu-btn"
-          aria-label="Toggle menu"
-          class="md:hidden p-2.5 border border-antique/60 text-gold"
-        >
-          <svg
-            class="w-5 h-5"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
+        <!-- Mobile Controls -->
+        <div class="flex md:hidden items-center gap-2">
+          <button
+            id="sound-toggle-mobile"
+            type="button"
+            aria-label="Toggle sound effects"
+            class="sound-toggle-btn flex items-center gap-1.5 px-2.5 py-2 border border-antique/60 font-mono text-[9px] tracking-[0.14em] text-ivory/75 uppercase"
           >
-            <path
-              stroke-linecap="square"
-              stroke-linejoin="miter"
-              stroke-width="1.6"
-              d="M4 8h16M4 16h16"
-            />
-          </svg>
-        </button>
+            <span class="sound-dot w-1.5 h-1.5 rounded-full bg-muted"></span>
+            <span class="sound-label">SFX OFF</span>
+          </button>
+          <button
+            id="mobile-menu-btn"
+            aria-label="Toggle menu"
+            class="p-2.5 border border-antique/60 text-gold"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="square"
+                stroke-linejoin="miter"
+                stroke-width="1.6"
+                d="M4 8h16M4 16h16"
+              />
+            </svg>
+          </button>
+        </div>
       </div>
 
       <!-- Mobile Menu -->
@@ -372,14 +497,22 @@
         </a>
       </div>
     </header>
+
+    <!-- HERO: Avant-Garde Cinema Aperture, 3D Globe & Kinetic Typography -->
     <section
       id="top"
       class="relative min-h-screen flex flex-col justify-between pt-24 pb-10 overflow-hidden border-b border-antique/25"
     >
+      <!-- Upgrade #10: Interactive Touch-Draggable 3D Wireframe Globe/Lens Canvas -->
+      <canvas
+        id="hero-globe-canvas"
+        class="absolute inset-0 w-full h-full z-0 cursor-grab active:cursor-grabbing opacity-75"
+      ></canvas>
+
       <!-- Anime.js v4 Full-Bleed Architectural SVG Layer -->
       <div
         id="hero-parallax-bg"
-        class="absolute inset-0 pointer-events-none select-none overflow-hidden"
+        class="absolute inset-0 pointer-events-none select-none overflow-hidden z-[1]"
       >
         <svg
           id="hero-svg"
@@ -437,7 +570,7 @@
             y2="860"
           />
 
-          <!-- Concentric Camera Aperture -->
+          <!-- Concentric Camera Aperture (Upgrade #6: Tilt Parallax target) -->
           <g id="hero-aperture" style="transform-origin: 720px 450px">
             <circle
               class="drawable-path stroke-gold/45"
@@ -510,21 +643,32 @@
         18.5204° N, 73.8567° E — PUNE, IN
       </div>
 
-      <!-- Hero Top Metadata Row -->
+      <!-- Hero Top Metadata Row (Upgrade #3: Live Pune IST Clock & Availability Pulse) -->
       <div
-        class="relative z-10 max-w-[1440px] w-full mx-auto px-6 md:px-10 pt-6 flex items-center justify-between font-mono text-[10px] tracking-[0.26em] uppercase text-ivory/60"
+        class="relative z-10 max-w-[1440px] w-full mx-auto px-6 md:px-10 pt-6 flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] tracking-[0.22em] uppercase text-ivory/65 pointer-events-none"
       >
-        <div class="flex items-center gap-2.5">
-          <span class="w-1.5 h-1.5 bg-gold"></span>
-          <span>EST. 2020 — DIGITAL PRODUCT ATELIER</span>
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 bg-gold"></span>
+            <span>EST. 2020 — PUNE, IN</span>
+          </span>
+          <span class="text-antique hidden sm:inline">|</span>
+          <span id="pune-clock" class="text-ivory/85">--:--:-- IST</span>
         </div>
-        <div class="hidden sm:block text-gold">[ EDITION 2026 ]</div>
+        <div
+          class="inline-flex items-center gap-2 px-3 py-1 bg-obsidian/70 border border-emerald-500/40 text-emerald-400"
+        >
+          <span
+            class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"
+          ></span>
+          <span>OPEN FOR Q1 2027</span>
+        </div>
       </div>
 
-      <!-- Hero Monumental Headline -->
+      <!-- Hero Monumental Headline (Upgrade #5: Kinetic Scroll Stretching) -->
       <div
         id="hero-copy"
-        class="relative z-10 max-w-[1440px] w-full mx-auto px-6 md:px-10 my-auto py-16"
+        class="relative z-10 max-w-[1440px] w-full mx-auto px-6 md:px-10 my-auto py-16 pointer-events-none"
       >
         <div class="max-w-6xl">
           <p
@@ -534,7 +678,8 @@
           </p>
 
           <h1
-            class="font-display font-bold uppercase tracking-[-0.035em] leading-[0.94] text-[clamp(3.2rem,9.2vw,8.6rem)]"
+            id="hero-headline"
+            class="font-display font-bold uppercase tracking-[-0.035em] leading-[0.94] text-[clamp(3.2rem,9.2vw,8.6rem)] transition-[letter-spacing] duration-75"
           >
             <span class="line-mask"
               ><span class="hero-line block">We Craft</span></span
@@ -567,7 +712,7 @@
             </p>
 
             <div
-              class="hero-stagger md:col-span-6 lg:col-span-7 flex flex-wrap md:justify-end gap-4"
+              class="hero-stagger md:col-span-6 lg:col-span-7 flex flex-wrap md:justify-end gap-4 pointer-events-auto"
             >
               <a
                 href="#contact"
@@ -588,9 +733,9 @@
 
       <!-- Hero Bottom Scroll Cue -->
       <div
-        class="relative z-10 max-w-[1440px] w-full mx-auto px-6 md:px-10 flex items-center justify-between font-mono text-[10px] tracking-[0.26em] uppercase text-ivory/50"
+        class="relative z-10 max-w-[1440px] w-full mx-auto px-6 md:px-10 flex items-center justify-between font-mono text-[10px] tracking-[0.26em] uppercase text-ivory/50 pointer-events-none"
       >
-        <span>Scroll to explore</span>
+        <span>Drag sphere • Scroll to explore</span>
         <div class="flex items-center gap-3">
           <span class="w-12 h-[1px] bg-antique/70"></span>
           <span class="text-gold">↓</span>
@@ -777,10 +922,16 @@
 
       <div class="draw-rule h-[1px] w-full bg-antique/40 mb-14"></div>
 
-      <!-- Dynamic Asymmetric Project Grid -->
+      <!-- Dynamic Asymmetric Project Grid (Mobile Snap-Carousel via CSS) -->
       <div
         id="projects-grid"
         class="grid grid-cols-1 md:grid-cols-12 gap-7"
+      ></div>
+
+      <!-- Upgrade #7: Mobile Carousel Progress Pips -->
+      <div
+        id="carousel-pips"
+        class="flex md:hidden items-center justify-center gap-2 mt-6"
       ></div>
     </section>
 
@@ -824,7 +975,7 @@
         <div class="border-t border-antique/35">
           <!-- Row 1 -->
           <div
-            class="service-row reveal-up group border-b border-antique/35 py-10 md:py-14 px-2 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
+            class="service-row spotlight-card reveal-up group border-b border-antique/35 py-10 md:py-14 px-2 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
           >
             <div
               class="lg:col-span-1 font-mono text-xs text-gold tracking-[0.2em]"
@@ -853,7 +1004,7 @@
 
           <!-- Row 2 -->
           <div
-            class="service-row reveal-up group border-b border-antique/35 py-10 md:py-14 px-2 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
+            class="service-row spotlight-card reveal-up group border-b border-antique/35 py-10 md:py-14 px-2 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
           >
             <div
               class="lg:col-span-1 font-mono text-xs text-gold tracking-[0.2em]"
@@ -882,7 +1033,7 @@
 
           <!-- Row 3 -->
           <div
-            class="service-row reveal-up group border-b border-antique/35 py-10 md:py-14 px-2 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
+            class="service-row spotlight-card reveal-up group border-b border-antique/35 py-10 md:py-14 px-2 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
           >
             <div
               class="lg:col-span-1 font-mono text-xs text-gold tracking-[0.2em]"
@@ -934,7 +1085,7 @@
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
         <div
-          class="reveal-scale relative p-9 border border-antique/40 bg-charcoal/55 hover:border-gold transition-colors"
+          class="reveal-scale spotlight-card relative p-9 border border-antique/40 bg-charcoal/55 hover:border-gold transition-colors"
         >
           <span class="reticle-tl"></span><span class="reticle-br"></span>
           <div
@@ -963,7 +1114,7 @@
         </div>
 
         <div
-          class="reveal-scale relative p-9 border border-antique/40 bg-charcoal/55 hover:border-gold transition-colors md:mt-8"
+          class="reveal-scale spotlight-card relative p-9 border border-antique/40 bg-charcoal/55 hover:border-gold transition-colors md:mt-8"
         >
           <span class="reticle-tl"></span><span class="reticle-br"></span>
           <div
@@ -991,7 +1142,7 @@
         </div>
 
         <div
-          class="reveal-scale relative p-9 border border-antique/40 bg-charcoal/55 hover:border-gold transition-colors md:mt-16"
+          class="reveal-scale spotlight-card relative p-9 border border-antique/40 bg-charcoal/55 hover:border-gold transition-colors md:mt-16"
         >
           <span class="reticle-tl"></span><span class="reticle-br"></span>
           <div
@@ -1051,7 +1202,7 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <div
-            class="reveal-scale group relative p-10 md:p-12 bg-obsidian border border-antique/45 hover:border-gold transition-colors"
+            class="reveal-scale spotlight-card group relative p-10 md:p-12 bg-obsidian border border-antique/45 hover:border-gold transition-colors"
           >
             <span class="reticle-tl"></span><span class="reticle-br"></span>
             <div
@@ -1074,7 +1225,7 @@
           </div>
 
           <div
-            class="reveal-scale group relative p-10 md:p-12 bg-obsidian border border-antique/45 hover:border-gold transition-colors"
+            class="reveal-scale spotlight-card group relative p-10 md:p-12 bg-obsidian border border-antique/45 hover:border-gold transition-colors"
           >
             <span class="reticle-tl"></span><span class="reticle-br"></span>
             <div
@@ -1129,7 +1280,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
         <a
           href="tel:+917387888059"
-          class="reveal-scale hover-target group relative p-10 bg-charcoal/80 border border-antique/50 hover:border-gold transition-colors flex flex-col justify-between min-h-[210px]"
+          class="reveal-scale spotlight-card hover-target group relative p-10 bg-charcoal/80 border border-antique/50 hover:border-gold transition-colors flex flex-col justify-between min-h-[210px]"
         >
           <span class="reticle-tl"></span><span class="reticle-br"></span>
           <div>
@@ -1153,8 +1304,8 @@
         </a>
 
         <a
-          href="mailto:sonawanejeet14@gmail.com"
-          class="reveal-scale hover-target group relative p-10 bg-charcoal/80 border border-antique/50 hover:border-gold transition-colors flex flex-col justify-between min-h-[210px]"
+          href="mailto:official.cutbleneditors@gmail.com"
+          class="reveal-scale spotlight-card hover-target group relative p-10 bg-charcoal/80 border border-antique/50 hover:border-gold transition-colors flex flex-col justify-between min-h-[210px]"
         >
           <span class="reticle-tl"></span><span class="reticle-br"></span>
           <div>
@@ -1180,7 +1331,9 @@
     </section>
 
     <!-- Minimal Marquee Footer -->
-    <footer class="border-t border-antique/25 bg-surface py-10 overflow-hidden">
+    <footer
+      class="border-t border-antique/25 bg-surface py-10 pb-24 md:pb-10 overflow-hidden"
+    >
       <div
         class="marquee-track font-mono text-[11px] tracking-[0.28em] uppercase text-ivory/40 mb-8"
       >
@@ -1218,6 +1371,32 @@
         </div>
       </div>
     </footer>
+
+    <!-- Upgrade #8: Floating Auto-Hiding Mobile Quick Contact Pill -->
+    <div
+      id="quick-contact-pill"
+      class="md:hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-40 flex items-center gap-1 p-1.5 bg-obsidian/90 backdrop-blur-xl border border-antique/70 shadow-[0_12px_32px_rgba(0,0,0,0.75)]"
+    >
+      <a
+        href="tel:+917387888059"
+        class="px-4 py-2 font-mono text-[10px] tracking-[0.16em] uppercase text-ivory hover:text-gold"
+        >Call</a
+      >
+      <span class="w-[1px] h-4 bg-antique/50"></span>
+      <a
+        href="https://wa.me/917387888059"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="px-4 py-2 font-mono text-[10px] tracking-[0.16em] uppercase text-gold font-semibold"
+        >WA</a
+      >
+      <span class="w-[1px] h-4 bg-antique/50"></span>
+      <a
+        href="mailto:sonawanejeet14@gmail.com"
+        class="px-4 py-2 font-mono text-[10px] tracking-[0.16em] uppercase text-ivory hover:text-gold"
+        >Email</a
+      >
+    </div>
 
     <!-- Detail Modal -->
     <div
@@ -1465,6 +1644,20 @@
       `;
       }
 
+      function buildCarouselPips() {
+        const pipsEl = document.getElementById("carousel-pips");
+        if (!grid || !pipsEl) return;
+        const cards = grid.querySelectorAll("article");
+        pipsEl.innerHTML = Array.from(cards)
+          .map(
+            (_, i) =>
+              `<span class="h-1.5 rounded-full transition-all duration-300 ${
+                i === 0 ? "bg-gold w-5" : "bg-antique/40 w-1.5"
+              }"></span>`
+          )
+          .join("");
+      }
+
       function renderProjects(filter = "all") {
         const list =
           filter === "all"
@@ -1475,7 +1668,7 @@
             (project, idx) => `
         <article data-id="${
           project.id
-        }" class="project-card reveal-scale hover-target ${
+        }" class="project-card spotlight-card reveal-scale hover-target ${
               filter === "all" ? project.span : "md:col-span-6"
             } group relative cursor-pointer bg-surface border border-antique/35 hover:border-gold transition-colors flex flex-col overflow-hidden">
           <span class="reticle-tl z-20"></span><span class="reticle-br z-20"></span>
@@ -1523,7 +1716,10 @@
           card.addEventListener("click", () => openModal(card.dataset.id));
         });
 
-        // Animate cards on filter switch
+        grid.scrollLeft = 0;
+        buildCarouselPips();
+        bindSpotlightCards();
+
         if (window.anime) {
           window.anime.animate(".project-card", {
             opacity: [0, 1],
@@ -1670,30 +1866,71 @@
         { id: "credentials", label: "04 // TRACK RECORD" },
         { id: "contact", label: "05 // CONTACT" },
       ];
-      window.addEventListener("scroll", () => {
-        const scrollTop = window.scrollY;
-        const docHeight =
-          document.documentElement.scrollHeight - window.innerHeight;
-        const pct =
-          docHeight > 0
-            ? Math.min(100, Math.round((scrollTop / docHeight) * 100))
-            : 0;
-        document.getElementById("scroll-progress").style.width = `${pct}%`;
-        if (hudPct) hudPct.textContent = `${String(pct).padStart(2, "0")}%`;
-        if (hudSection) {
-          let current = sectionMap[0].label;
-          for (const s of sectionMap) {
-            const el = document.getElementById(s.id);
-            if (
-              el &&
-              el.getBoundingClientRect().top <= window.innerHeight * 0.45
-            ) {
-              current = s.label;
+      window.addEventListener(
+        "scroll",
+        () => {
+          const scrollTop = window.scrollY;
+          const docHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+          const pct =
+            docHeight > 0
+              ? Math.min(100, Math.round((scrollTop / docHeight) * 100))
+              : 0;
+          document.getElementById("scroll-progress").style.width = `${pct}%`;
+          if (hudPct) hudPct.textContent = `${String(pct).padStart(2, "0")}%`;
+          if (hudSection) {
+            let current = sectionMap[0].label;
+            for (const s of sectionMap) {
+              const el = document.getElementById(s.id);
+              if (
+                el &&
+                el.getBoundingClientRect().top <= window.innerHeight * 0.45
+              ) {
+                current = s.label;
+              }
             }
+            hudSection.textContent = current;
           }
-          hudSection.textContent = current;
-        }
-      });
+        },
+        { passive: true }
+      );
+
+      // Upgrade #9: Spotlight Radial Border Reveal on Cards
+      function bindSpotlightCards() {
+        document.querySelectorAll(".spotlight-card").forEach((card) => {
+          if (card.dataset.spotBound) return;
+          card.dataset.spotBound = "true";
+          card.addEventListener("pointermove", (e) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty("--spot-x", e.clientX - rect.left + "px");
+            card.style.setProperty("--spot-y", e.clientY - rect.top + "px");
+          });
+        });
+      }
+
+      // Upgrade #7: Sync Carousel Pips on Horizontal Scroll
+      (function initCarouselScrollSync() {
+        const pipsEl = document.getElementById("carousel-pips");
+        if (!grid || !pipsEl) return;
+        grid.addEventListener(
+          "scroll",
+          () => {
+            const cards = grid.querySelectorAll("article");
+            if (!cards.length) return;
+            const cardW = cards[0].offsetWidth + 16;
+            const activeIdx = Math.min(
+              cards.length - 1,
+              Math.round(grid.scrollLeft / cardW)
+            );
+            Array.from(pipsEl.children).forEach((pip, i) => {
+              pip.className = `h-1.5 rounded-full transition-all duration-300 ${
+                i === activeIdx ? "bg-gold w-5" : "bg-antique/40 w-1.5"
+              }`;
+            });
+          },
+          { passive: true }
+        );
+      })();
 
       // Initialize Projects
       renderProjects("all");
@@ -1705,7 +1942,6 @@
         if (window.anime) {
           const { animate, svg, stagger, onScroll } = window.anime;
 
-          // 1. Hero Opening Sequence (SVG draw + kinetic typography mask reveal)
           if (svg && typeof svg.createDrawable === "function") {
             animate(svg.createDrawable(".drawable-path"), {
               draw: ["0 0", "0 1"],
@@ -1750,7 +1986,6 @@
             ease: "outExpo",
           });
 
-          // 2. Scroll-Linked Hero Aperture Parallax & Copy Drift
           if (typeof onScroll === "function") {
             animate("#hero-aperture", {
               rotate: 55,
@@ -1776,7 +2011,6 @@
               }),
             });
 
-            // 3. Kinetic Manifesto Horizontal Drift Rows (Scroll-Linked)
             animate("#drift-row-1", {
               translateX: ["-4%", "-26%"],
               ease: "linear",
@@ -1798,7 +2032,6 @@
               }),
             });
 
-            // 4. Giant Background Section Numerals Parallax
             ["#bg-num-01", "#bg-num-02", "#bg-num-04"].forEach((sel) => {
               const el = document.querySelector(sel);
               if (!el) return;
@@ -1815,7 +2048,6 @@
             });
           }
 
-          // 5. Scroll-Triggered Reveals (IntersectionObserver + Anime.js v4)
           const revealObserver = new IntersectionObserver(
             (entries, obs) => {
               entries.forEach((entry) => {
@@ -1855,7 +2087,6 @@
               revealObserver.observe(el);
             });
 
-          // 6. Monumental Metric Counters on Scroll
           const counterObserver = new IntersectionObserver(
             (entries, obs) => {
               entries.forEach((entry) => {
@@ -1890,6 +2121,327 @@
             el.style.transform = "none";
           });
       }
+
+      // =========================================================================
+      // UPGRADE #1: SCROLL-LINKED TEXT SCRAMBLE / CIPHER DECODE
+      // =========================================================================
+      (function initCipherDecode() {
+        const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789//_[]#";
+        function scrambleElement(el) {
+          if (el.dataset.cipherDone) return;
+          el.dataset.cipherDone = "true";
+          const finalText = el.dataset.cipherText || el.textContent.trim();
+          el.dataset.cipherText = finalText;
+          let frame = 0;
+          const totalFrames = Math.max(
+            18,
+            Math.min(34, finalText.length * 1.4)
+          );
+          const interval = setInterval(() => {
+            frame++;
+            const progress = frame / totalFrames;
+            const output = finalText
+              .split("")
+              .map((char, idx) => {
+                if (char === " ") return " ";
+                if (idx / finalText.length < progress) return char;
+                return CHARS[Math.floor(Math.random() * CHARS.length)];
+              })
+              .join("");
+            el.textContent = output;
+            if (frame >= totalFrames) {
+              el.textContent = finalText;
+              clearInterval(interval);
+            }
+          }, 28);
+        }
+
+        const targets = document.querySelectorAll(
+          "#manifesto .font-mono.text-gold, #work .font-mono.text-gold, #services .font-mono.text-gold, #capabilities .font-mono.text-gold, #credentials .font-mono.text-gold, #contact .font-mono.text-gold"
+        );
+        targets.forEach((el) => {
+          el.dataset.cipherText = el.textContent.trim();
+        });
+
+        const cipherObserver = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              scrambleElement(entry.target);
+              obs.unobserve(entry.target);
+            });
+          },
+          { threshold: 0.25 }
+        );
+
+        targets.forEach((el) => cipherObserver.observe(el));
+      })();
+
+      // =========================================================================
+      // UPGRADE #2: SUBTLE HAPTIC & WEB AUDIO MICRO-FEEDBACK (OPT-IN)
+      // =========================================================================
+      (function initAudioHaptics() {
+        let sfxEnabled = false;
+        let audioCtx = null;
+
+        function playTick(freq = 520, duration = 0.045, vol = 0.04) {
+          if (navigator.vibrate) navigator.vibrate(8);
+          if (!sfxEnabled) return;
+          try {
+            if (!audioCtx)
+              audioCtx = new (window.AudioContext ||
+                window.webkitAudioContext)();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(
+              0.0001,
+              audioCtx.currentTime + duration
+            );
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+          } catch (e) {}
+        }
+
+        document.querySelectorAll(".sound-toggle-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            sfxEnabled = !sfxEnabled;
+            document.querySelectorAll(".sound-dot").forEach((d) => {
+              d.className = sfxEnabled
+                ? "sound-dot w-1.5 h-1.5 rounded-full bg-gold animate-pulse"
+                : "sound-dot w-1.5 h-1.5 rounded-full bg-muted";
+            });
+            document.querySelectorAll(".sound-label").forEach((l) => {
+              l.textContent = sfxEnabled ? "SFX ON" : "SFX OFF";
+            });
+            if (sfxEnabled) playTick(740, 0.07, 0.05);
+          });
+        });
+
+        document.addEventListener("click", (e) => {
+          if (e.target.closest("button, a, .project-card")) {
+            playTick(
+              e.target.closest(".project-card") ? 420 : 620,
+              0.04,
+              0.035
+            );
+          }
+        });
+      })();
+
+      // =========================================================================
+      // UPGRADE #3: LIVE PUNE STUDIO CLOCK (IST)
+      // =========================================================================
+      (function initPuneClock() {
+        const clockEl = document.getElementById("pune-clock");
+        if (!clockEl) return;
+        function update() {
+          const now = new Date();
+          const ist = now.toLocaleTimeString("en-IN", {
+            timeZone: "Asia/Kolkata",
+            hour12: false,
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+          });
+          clockEl.textContent = ist + " IST";
+        }
+        update();
+        setInterval(update, 1000);
+      })();
+
+      // =========================================================================
+      // UPGRADE #4: INTERACTIVE CINEMA PRELOADER SLATE (< 1.1s)
+      // =========================================================================
+      (function initPreloader() {
+        const pre = document.getElementById("cinema-preloader");
+        const countEl = document.getElementById("preloader-count");
+        const barEl = document.getElementById("preloader-bar");
+        if (!pre || !countEl || !barEl) return;
+        let val = 0;
+        const timer = setInterval(() => {
+          val += Math.floor(Math.random() * 14) + 10;
+          if (val >= 100) {
+            val = 100;
+            clearInterval(timer);
+            countEl.textContent = "100";
+            barEl.style.width = "100%";
+            setTimeout(() => pre.classList.add("is-done"), 140);
+          } else {
+            countEl.textContent = String(val).padStart(2, "0");
+            barEl.style.width = val + "%";
+          }
+        }, 60);
+      })();
+
+      // =========================================================================
+      // UPGRADE #5: VARIABLE-FONT KINETIC SCROLL STRETCHING
+      // =========================================================================
+      (function initScrollStretch() {
+        const headline = document.getElementById("hero-headline");
+        if (!headline) return;
+        let lastY = window.scrollY;
+        let resetTimer = null;
+        window.addEventListener(
+          "scroll",
+          () => {
+            const delta = Math.abs(window.scrollY - lastY);
+            lastY = window.scrollY;
+            const track = Math.min(0.055, delta * 0.0009);
+            headline.style.letterSpacing = (-0.035 + track).toFixed(4) + "em";
+            clearTimeout(resetTimer);
+            resetTimer = setTimeout(() => {
+              headline.style.letterSpacing = "-0.035em";
+            }, 120);
+          },
+          { passive: true }
+        );
+      })();
+
+      // =========================================================================
+      // UPGRADE #6: GYROSCOPE / DEVICE-TILT PARALLAX ON MOBILE
+      // =========================================================================
+      (function initTiltParallax() {
+        const aperture = document.getElementById("hero-aperture");
+        if (!aperture || !window.DeviceOrientationEvent) return;
+        window.addEventListener(
+          "deviceorientation",
+          (e) => {
+            const gamma = Math.max(-25, Math.min(25, e.gamma || 0));
+            const beta = Math.max(-25, Math.min(25, (e.beta || 45) - 45));
+            aperture.style.transform = `translate(${gamma * 0.55}px, ${
+              beta * 0.4
+            }px)`;
+          },
+          { passive: true }
+        );
+      })();
+
+      // =========================================================================
+      // UPGRADE #8: AUTO-HIDING QUICK CONTACT PILL ON MOBILE
+      // =========================================================================
+      (function initQuickPill() {
+        const pill = document.getElementById("quick-contact-pill");
+        if (!pill) return;
+        let lastScroll = window.scrollY;
+        window.addEventListener(
+          "scroll",
+          () => {
+            const curr = window.scrollY;
+            if (curr > lastScroll && curr > 220) {
+              pill.classList.add("is-hidden");
+            } else {
+              pill.classList.remove("is-hidden");
+            }
+            lastScroll = curr;
+          },
+          { passive: true }
+        );
+      })();
+
+      // =========================================================================
+      // UPGRADE #10: INTERACTIVE TOUCH-DRAGGABLE 3D WIREFRAME GLOBE / LENS
+      // =========================================================================
+      (function initWireframeGlobe() {
+        const canvas = document.getElementById("hero-globe-canvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        let width, height, cx, cy, radius;
+        let rotY = 0,
+          rotX = 0.25;
+        let dragging = false,
+          lastX = 0,
+          lastY = 0;
+
+        function resize() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = canvas.width = canvas.offsetWidth * dpr;
+          height = canvas.height = canvas.offsetHeight * dpr;
+          cx = width / 2;
+          cy = height / 2;
+          radius = Math.min(width, height) * 0.26;
+        }
+        resize();
+        window.addEventListener("resize", resize);
+
+        const points = [];
+        const count = 90;
+        for (let i = 0; i < count; i++) {
+          const phi = Math.acos(1 - (2 * (i + 0.5)) / count);
+          const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+          points.push({
+            x: Math.sin(phi) * Math.cos(theta),
+            y: Math.cos(phi),
+            z: Math.sin(phi) * Math.sin(theta),
+          });
+        }
+
+        canvas.addEventListener("pointerdown", (e) => {
+          dragging = true;
+          lastX = e.clientX;
+          lastY = e.clientY;
+        });
+        window.addEventListener("pointermove", (e) => {
+          if (!dragging) return;
+          rotY += (e.clientX - lastX) * 0.008;
+          rotX += (e.clientY - lastY) * 0.008;
+          lastX = e.clientX;
+          lastY = e.clientY;
+        });
+        window.addEventListener("pointerup", () => (dragging = false));
+
+        function render() {
+          ctx.clearRect(0, 0, width, height);
+          if (!dragging) rotY += 0.0035;
+          const cosY = Math.cos(rotY),
+            sinY = Math.sin(rotY);
+          const cosX = Math.cos(rotX),
+            sinX = Math.sin(rotX);
+
+          const projected = points.map((p) => {
+            const x1 = p.x * cosY - p.z * sinY;
+            const z1 = p.z * cosY + p.x * sinY;
+            const y2 = p.y * cosX - z1 * sinX;
+            const z2 = z1 * cosX + p.y * sinX;
+            const scale = 2.4 / (2.4 - z2);
+            return {
+              x: cx + x1 * radius * scale,
+              y: cy + y2 * radius * scale,
+              z: z2,
+            };
+          });
+
+          ctx.strokeStyle = "rgba(19, 176, 244, 0.22)";
+          ctx.lineWidth = 1;
+          for (let i = 0; i < projected.length; i++) {
+            const a = projected[i];
+            if (a.z < -0.2) continue;
+            ctx.fillStyle =
+              a.z > 0.35
+                ? "rgba(19, 176, 244, 0.85)"
+                : "rgba(13, 133, 188, 0.45)";
+            ctx.beginPath();
+            ctx.arc(a.x, a.y, a.z > 0.35 ? 2.2 : 1.4, 0, Math.PI * 2);
+            ctx.fill();
+            for (let j = i + 1; j < projected.length; j++) {
+              const b = projected[j];
+              const dist = Math.hypot(a.x - b.x, a.y - b.y);
+              if (dist < radius * 0.42) {
+                ctx.beginPath();
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+                ctx.stroke();
+              }
+            }
+          }
+          requestAnimationFrame(render);
+        }
+        render();
+      })();
     </script>
   </body>
 </html>
