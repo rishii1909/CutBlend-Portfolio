@@ -1,884 +1,1461 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CutBlend — Production Studio | Avant-Garde Web &amp; Digital Products</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/animejs@4.0.0/lib/anime.iife.min.js"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            obsidian: '#080808',
-            surface: '#0D0D0D',
-            charcoal: '#121316',
-            ivory: '#F5F2EB',
-            gold: '#13b0f4',
-            antique: '#0D85BC',
-            muted: '#8A8D93',
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      CutBlend — Production Studio | Avant-Garde Web &amp; Digital Products
+    </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/animejs@4.0.0/lib/anime.iife.min.js"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              obsidian: "#080808",
+              surface: "#0D0D0D",
+              charcoal: "#121316",
+              ivory: "#F5F2EB",
+              gold: "#13b0f4",
+              antique: "#0D85BC",
+              muted: "#8A8D93",
+            },
+            fontFamily: {
+              display: ["Space Grotesk", "sans-serif"],
+              serif: ["Instrument Serif", "serif"],
+              sans: ["Inter", "sans-serif"],
+              mono: ["JetBrains Mono", "monospace"],
+            },
           },
-          fontFamily: {
-            display: ['Space Grotesk', 'sans-serif'],
-            serif: ['Instrument Serif', 'serif'],
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          }
+        },
+      };
+    </script>
+    <style>
+      :root {
+        --bg: #080808;
+        --fg: #f5f2eb;
+        --accent: #13b0f4;
+        --accent-dim: #0d85bc;
+      }
+      html,
+      body {
+        background-color: var(--bg);
+        color: var(--fg);
+        font-family: "Inter", sans-serif;
+        overflow-x: hidden;
+      }
+      ::selection {
+        background-color: var(--accent);
+        color: var(--bg);
+      }
+      ::-webkit-scrollbar {
+        width: 5px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #080808;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #0d85bc;
+      }
+
+      /* Subtle analog cinema grain */
+      .film-grain {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 60;
+        opacity: 0.04;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      }
+
+      /* Custom Architectural Cursor (Desktop only) */
+      @media (pointer: fine) {
+        .custom-cursor {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 28px;
+          height: 28px;
+          border: 1px solid rgba(19, 176, 244, 0.7);
+          pointer-events: none;
+          z-index: 100;
+          transform: translate(-50%, -50%);
+          transition: width 0.25s ease, height 0.25s ease,
+            background-color 0.25s ease, border-color 0.25s ease;
+          mix-blend-mode: difference;
+        }
+        .custom-cursor-dot {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 4px;
+          height: 4px;
+          background: #13b0f4;
+          pointer-events: none;
+          z-index: 101;
+          transform: translate(-50%, -50%);
+        }
+        .custom-cursor.is-hovering {
+          width: 56px;
+          height: 56px;
+          background-color: rgba(19, 176, 244, 0.14);
+          border-color: #13b0f4;
         }
       }
-    };
-  </script>
-  <style>
-    :root {
-      --bg: #080808;
-      --fg: #F5F2EB;
-      --accent: #13b0f4;
-      --accent-dim: #0D85BC;
-    }
-    html, body {
-      background-color: var(--bg);
-      color: var(--fg);
-      font-family: 'Inter', sans-serif;
-      overflow-x: hidden;
-    }
-    ::selection {
-      background-color: var(--accent);
-      color: var(--bg);
-    }
-    ::-webkit-scrollbar {
-      width: 5px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #080808;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #0D85BC;
-    }
 
-    /* Subtle analog cinema grain */
-    .film-grain {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 60;
-      opacity: 0.04;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-    }
+      /* Hairline grid background overlay */
+      .studio-grid {
+        background-image: linear-gradient(
+            to right,
+            rgba(13, 133, 188, 0.06) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(13, 133, 188, 0.06) 1px,
+            transparent 1px
+          );
+        background-size: 96px 96px;
+      }
 
-    /* Custom Architectural Cursor (Desktop only) */
-    @media (pointer: fine) {
-      .custom-cursor {
-        position: fixed;
+      .hero-vignette {
+        background: radial-gradient(
+          circle at 50% 42%,
+          rgba(8, 8, 8, 0.08) 0%,
+          rgba(8, 8, 8, 0.72) 66%,
+          rgba(8, 8, 8, 0.98) 100%
+        );
+      }
+
+      .text-outline {
+        -webkit-text-stroke: 1px rgba(245, 242, 235, 0.28);
+        color: transparent;
+      }
+      .text-outline-blue {
+        -webkit-text-stroke: 1px rgba(19, 176, 244, 0.55);
+        color: transparent;
+      }
+
+      .marquee-track {
+        display: flex;
+        width: max-content;
+        animation: marquee 32s linear infinite;
+      }
+      .marquee-track:hover {
+        animation-play-state: paused;
+      }
+      @keyframes marquee {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      .line-mask {
+        overflow: hidden;
+        display: block;
+      }
+
+      /* Reveal initial states for Anime.js scroll choreography */
+      .reveal-up {
+        opacity: 0;
+        transform: translateY(42px);
+      }
+      .reveal-scale {
+        opacity: 0;
+        transform: scale(0.95) translateY(28px);
+      }
+      .draw-rule {
+        transform-origin: left center;
+        transform: scaleX(0);
+      }
+
+      /* Editorial image sheen */
+      .art-frame::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(8, 8, 8, 0.05) 0%,
+          rgba(8, 8, 8, 0.72) 100%
+        );
+        pointer-events: none;
+        transition: opacity 0.45s ease;
+      }
+      .group:hover .art-frame::after {
+        opacity: 0.45;
+      }
+
+      /* Vertical side label */
+      .vertical-label {
+        writing-mode: vertical-rl;
+        text-orientation: mixed;
+      }
+
+      /* Project card subtle corner reticles */
+      .reticle-tl,
+      .reticle-br {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        pointer-events: none;
+        transition: all 0.35s ease;
+      }
+      .reticle-tl {
         top: 0;
         left: 0;
-        width: 28px;
-        height: 28px;
-        border: 1px solid rgba(19, 176, 244, 0.7);
-        pointer-events: none;
-        z-index: 100;
-        transform: translate(-50%, -50%);
-        transition: width 0.25s ease, height 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
-        mix-blend-mode: difference;
+        border-top: 1px solid rgba(19, 176, 244, 0.45);
+        border-left: 1px solid rgba(19, 176, 244, 0.45);
       }
-      .custom-cursor-dot {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 4px;
-        height: 4px;
-        background: #13b0f4;
-        pointer-events: none;
-        z-index: 101;
-        transform: translate(-50%, -50%);
+      .reticle-br {
+        bottom: 0;
+        right: 0;
+        border-bottom: 1px solid rgba(19, 176, 244, 0.45);
+        border-right: 1px solid rgba(19, 176, 244, 0.45);
       }
-      .custom-cursor.is-hovering {
-        width: 56px;
-        height: 56px;
-        background-color: rgba(19, 176, 244, 0.14);
+      .group:hover .reticle-tl,
+      .group:hover .reticle-br {
+        width: 22px;
+        height: 22px;
         border-color: #13b0f4;
       }
-    }
 
-    /* Hairline grid background overlay */
-    .studio-grid {
-      background-image:
-        linear-gradient(to right, rgba(13, 133, 188, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(13, 133, 188, 0.06) 1px, transparent 1px);
-      background-size: 96px 96px;
-    }
+      /* Service row hover shift */
+      .service-row {
+        transition: background-color 0.35s ease, border-color 0.35s ease;
+      }
+      .service-row:hover {
+        background-color: rgba(19, 176, 244, 0.04);
+        border-color: rgba(19, 176, 244, 0.65);
+      }
+      .service-row:hover .service-title {
+        transform: translateX(12px);
+        color: #13b0f4;
+      }
+      .service-title {
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+          color 0.35s ease;
+      }
+    </style>
+  </head>
+  <body class="bg-obsidian text-ivory antialiased studio-grid">
+    <div class="film-grain"></div>
+    <div id="cursor" class="custom-cursor hidden md:block"></div>
+    <div id="cursor-dot" class="custom-cursor-dot hidden md:block"></div>
 
-    .hero-vignette {
-      background:
-        radial-gradient(circle at 50% 42%, rgba(8, 8, 8, 0.08) 0%, rgba(8, 8, 8, 0.72) 66%, rgba(8, 8, 8, 0.98) 100%);
-    }
+    <!-- Top Scroll Progress Line -->
+    <div
+      id="scroll-progress"
+      class="fixed top-0 left-0 h-[2px] bg-gold z-50"
+      style="width: 0%"
+    ></div>
 
-    .text-outline {
-      -webkit-text-stroke: 1px rgba(245, 242, 235, 0.28);
-      color: transparent;
-    }
-    .text-outline-blue {
-      -webkit-text-stroke: 1px rgba(19, 176, 244, 0.55);
-      color: transparent;
-    }
+    <!-- Live Cinema HUD (Bottom Right Desktop) -->
+    <div
+      class="hidden lg:flex fixed bottom-6 right-6 z-40 items-center gap-3 px-3.5 py-2 bg-obsidian/85 backdrop-blur-md border border-antique/40 font-mono text-[10px] tracking-[0.2em] text-ivory/65 uppercase pointer-events-none"
+    >
+      <span class="w-1.5 h-1.5 bg-gold animate-pulse"></span>
+      <span id="hud-section">00 // INTRO</span>
+      <span class="text-antique">|</span>
+      <span id="hud-pct" class="text-gold">00%</span>
+    </div>
 
-    .marquee-track {
-      display: flex;
-      width: max-content;
-      animation: marquee 32s linear infinite;
-    }
-    .marquee-track:hover {
-      animation-play-state: paused;
-    }
-    @keyframes marquee {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
+    <!-- Minimal Architectural Navbar -->
+    <header
+      class="fixed top-0 inset-x-0 z-50 bg-obsidian/80 backdrop-blur-lg border-b border-antique/25"
+    >
+      <div
+        class="max-w-[1440px] mx-auto px-6 md:px-10 h-20 flex items-center justify-between"
+      >
+        <a href="#top" class="flex items-center gap-3.5 group hover-target">
+          <div
+            class="relative p-[2px] border border-antique/70 group-hover:border-gold transition-colors"
+          >
+            <img
+              src="CutBlendLogo.png"
+              alt="CutBlend Logo"
+              class="h-9 w-9 object-cover block"
+            />
+          </div>
+          <div class="flex flex-col leading-none">
+            <span
+              class="font-display font-bold text-base tracking-[0.2em] text-ivory"
+              >CUTBLEND</span
+            >
+            <span
+              class="font-mono text-[9px] tracking-[0.32em] text-gold uppercase mt-1.5"
+              >Production Studio</span
+            >
+          </div>
+        </a>
 
-    .line-mask {
-      overflow: hidden;
-      display: block;
-    }
+        <nav
+          class="hidden md:flex items-center gap-9 font-mono text-[11px] tracking-[0.2em] uppercase text-ivory/75"
+        >
+          <a href="#work" class="hover:text-gold transition-colors hover-target"
+            >01. Work</a
+          >
+          <a
+            href="#services"
+            class="hover:text-gold transition-colors hover-target"
+            >02. Services</a
+          >
+          <a
+            href="#capabilities"
+            class="hover:text-gold transition-colors hover-target"
+            >03. Craft</a
+          >
+          <a
+            href="#credentials"
+            class="hover:text-gold transition-colors hover-target"
+            >04. Track Record</a
+          >
+          <a
+            href="#contact"
+            class="px-5 py-2.5 border border-gold text-gold hover:bg-gold hover:text-obsidian transition-colors font-display font-semibold tracking-[0.18em] hover-target"
+          >
+            Start a Project
+          </a>
+        </nav>
 
-    /* Reveal initial states for Anime.js scroll choreography */
-    .reveal-up {
-      opacity: 0;
-      transform: translateY(42px);
-    }
-    .reveal-scale {
-      opacity: 0;
-      transform: scale(0.95) translateY(28px);
-    }
-    .draw-rule {
-      transform-origin: left center;
-      transform: scaleX(0);
-    }
+        <button
+          id="mobile-menu-btn"
+          aria-label="Toggle menu"
+          class="md:hidden p-2.5 border border-antique/60 text-gold"
+        >
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="square"
+              stroke-linejoin="miter"
+              stroke-width="1.6"
+              d="M4 8h16M4 16h16"
+            />
+          </svg>
+        </button>
+      </div>
 
-    /* Editorial image sheen */
-    .art-frame::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(8,8,8,0.05) 0%, rgba(8,8,8,0.72) 100%);
-      pointer-events: none;
-      transition: opacity 0.45s ease;
-    }
-    .group:hover .art-frame::after {
-      opacity: 0.45;
-    }
-
-    /* Vertical side label */
-    .vertical-label {
-      writing-mode: vertical-rl;
-      text-orientation: mixed;
-    }
-
-    /* Project card subtle corner reticles */
-    .reticle-tl, .reticle-br {
-      position: absolute;
-      width: 10px;
-      height: 10px;
-      pointer-events: none;
-      transition: all 0.35s ease;
-    }
-    .reticle-tl {
-      top: 0; left: 0;
-      border-top: 1px solid rgba(19,176,244,0.45);
-      border-left: 1px solid rgba(19,176,244,0.45);
-    }
-    .reticle-br {
-      bottom: 0; right: 0;
-      border-bottom: 1px solid rgba(19,176,244,0.45);
-      border-right: 1px solid rgba(19,176,244,0.45);
-    }
-    .group:hover .reticle-tl,
-    .group:hover .reticle-br {
-      width: 22px;
-      height: 22px;
-      border-color: #13b0f4;
-    }
-
-    /* Service row hover shift */
-    .service-row {
-      transition: background-color 0.35s ease, border-color 0.35s ease;
-    }
-    .service-row:hover {
-      background-color: rgba(19, 176, 244, 0.04);
-      border-color: rgba(19, 176, 244, 0.65);
-    }
-    .service-row:hover .service-title {
-      transform: translateX(12px);
-      color: #13b0f4;
-    }
-    .service-title {
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
-    }
-  </style>
-</head>
-<body class="bg-obsidian text-ivory antialiased studio-grid">
-  <div class="film-grain"></div>
-  <div id="cursor" class="custom-cursor hidden md:block"></div>
-  <div id="cursor-dot" class="custom-cursor-dot hidden md:block"></div>
-
-  <!-- Top Scroll Progress Line -->
-  <div id="scroll-progress" class="fixed top-0 left-0 h-[2px] bg-gold z-50" style="width: 0%"></div>
-
-  <!-- Live Cinema HUD (Bottom Right Desktop) -->
-  <div class="hidden lg:flex fixed bottom-6 right-6 z-40 items-center gap-3 px-3.5 py-2 bg-obsidian/85 backdrop-blur-md border border-antique/40 font-mono text-[10px] tracking-[0.2em] text-ivory/65 uppercase pointer-events-none">
-    <span class="w-1.5 h-1.5 bg-gold animate-pulse"></span>
-    <span id="hud-section">00 // INTRO</span>
-    <span class="text-antique">|</span>
-    <span id="hud-pct" class="text-gold">00%</span>
-  </div>
-
-  <!-- Minimal Architectural Navbar -->
-  <header class="fixed top-0 inset-x-0 z-50 bg-obsidian/80 backdrop-blur-lg border-b border-antique/25">
-    <div class="max-w-[1440px] mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
-      <a href="#top" class="flex items-center gap-3.5 group hover-target">
-        <div class="relative p-[2px] border border-antique/70 group-hover:border-gold transition-colors">
-          <img src="CutBlend.PNG" alt="CutBlend Logo" class="h-9 w-9 object-cover block" />
-        </div>
-        <div class="flex flex-col leading-none">
-          <span class="font-display font-bold text-base tracking-[0.2em] text-ivory">CUTBLEND</span>
-          <span class="font-mono text-[9px] tracking-[0.32em] text-gold uppercase mt-1.5">Production Studio</span>
-        </div>
-      </a>
-
-      <nav class="hidden md:flex items-center gap-9 font-mono text-[11px] tracking-[0.2em] uppercase text-ivory/75">
-        <a href="#work" class="hover:text-gold transition-colors hover-target">01. Work</a>
-        <a href="#services" class="hover:text-gold transition-colors hover-target">02. Services</a>
-        <a href="#capabilities" class="hover:text-gold transition-colors hover-target">03. Craft</a>
-        <a href="#credentials" class="hover:text-gold transition-colors hover-target">04. Track Record</a>
-        <a href="#contact" class="px-5 py-2.5 border border-gold text-gold hover:bg-gold hover:text-obsidian transition-colors font-display font-semibold tracking-[0.18em] hover-target">
+      <!-- Mobile Menu -->
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden bg-surface border-t border-antique/30 px-6 py-7 flex flex-col gap-5 font-mono text-xs tracking-[0.22em] uppercase"
+      >
+        <a href="#work" class="hover:text-gold transition-colors py-1"
+          >01 // Work</a
+        >
+        <a href="#services" class="hover:text-gold transition-colors py-1"
+          >02 // Services</a
+        >
+        <a href="#capabilities" class="hover:text-gold transition-colors py-1"
+          >03 // Craft</a
+        >
+        <a href="#credentials" class="hover:text-gold transition-colors py-1"
+          >04 // Track Record</a
+        >
+        <a
+          href="#contact"
+          class="mt-2 text-center px-5 py-3.5 bg-gold text-obsidian font-display font-bold tracking-[0.2em]"
+        >
           Start a Project
         </a>
-      </nav>
-
-      <button id="mobile-menu-btn" aria-label="Toggle menu" class="md:hidden p-2.5 border border-antique/60 text-gold">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.6" d="M4 8h16M4 16h16" />
-        </svg>
-      </button>
-    </div>
-
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="hidden md:hidden bg-surface border-t border-antique/30 px-6 py-7 flex flex-col gap-5 font-mono text-xs tracking-[0.22em] uppercase">
-      <a href="#work" class="hover:text-gold transition-colors py-1">01 // Work</a>
-      <a href="#services" class="hover:text-gold transition-colors py-1">02 // Services</a>
-      <a href="#capabilities" class="hover:text-gold transition-colors py-1">03 // Craft</a>
-      <a href="#credentials" class="hover:text-gold transition-colors py-1">04 // Track Record</a>
-      <a href="#contact" class="mt-2 text-center px-5 py-3.5 bg-gold text-obsidian font-display font-bold tracking-[0.2em]">
-        Start a Project
-      </a>
-    </div>
-  </header>
-
-  <!-- HERO: Avant-Garde Cinema Aperture & Kinetic Typography -->
-  <section id="top" class="relative min-h-screen flex flex-col justify-between pt-24 pb-10 overflow-hidden border-b border-antique/25">
-    <!-- Anime.js v4 Full-Bleed Architectural SVG Layer -->
-    <div id="hero-parallax-bg" class="absolute inset-0 pointer-events-none select-none overflow-hidden">
-      <svg id="hero-svg" class="w-full h-full opacity-90" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Corner Viewfinder Brackets -->
-        <path class="drawable-path stroke-antique/80" stroke-width="1.2" d="M 60 170 L 60 70 L 160 70" />
-        <path class="drawable-path stroke-antique/80" stroke-width="1.2" d="M 1380 170 L 1380 70 L 1280 70" />
-        <path class="drawable-path stroke-antique/80" stroke-width="1.2" d="M 60 730 L 60 830 L 160 830" />
-        <path class="drawable-path stroke-antique/80" stroke-width="1.2" d="M 1380 730 L 1380 830 L 1280 830" />
-
-        <!-- Diagonal Editorial Hairlines -->
-        <line class="drawable-path stroke-antique/35" stroke-width="1" x1="0" y1="820" x2="1440" y2="80" />
-        <line class="drawable-path stroke-antique/25" stroke-width="1" x1="80" y1="0" x2="1360" y2="900" />
-        <line class="drawable-path stroke-antique/20" stroke-width="1" x1="720" y1="40" x2="720" y2="860" />
-
-        <!-- Concentric Camera Aperture -->
-        <g id="hero-aperture" style="transform-origin: 720px 450px;">
-          <circle class="drawable-path stroke-gold/45" stroke-width="1.1" cx="720" cy="450" r="195" />
-          <circle class="drawable-path stroke-antique/35" stroke-width="1" stroke-dasharray="4 10" cx="720" cy="450" r="285" />
-          <circle class="drawable-path stroke-ivory/15" stroke-width="0.8" cx="720" cy="450" r="370" />
-        </g>
-
-        <!-- Motion Path Wireframe Rails -->
-        <path id="rail-1" d="M -80 260 Q 380 180 720 450 T 1520 290" stroke="#0D85BC" stroke-opacity="0.38" stroke-width="1" />
-        <path id="rail-2" d="M -80 680 Q 480 560 720 450 T 1520 640" stroke="#0D85BC" stroke-opacity="0.32" stroke-width="1" />
-        <path id="rail-3" d="M 180 -60 Q 580 250 720 450 T 1260 960" stroke="#13b0f4" stroke-opacity="0.22" stroke-width="1" />
-
-        <!-- Drifting Glowing Signal Pulses -->
-        <g id="pulse-1">
-          <circle r="4.5" fill="#13b0f4" />
-          <circle r="13" fill="#13b0f4" fill-opacity="0.22" />
-        </g>
-        <g id="pulse-2">
-          <circle r="4" fill="#13b0f4" />
-          <circle r="11" fill="#13b0f4" fill-opacity="0.2" />
-        </g>
-        <g id="pulse-3">
-          <circle r="3" fill="#F5F2EB" />
-          <circle r="10" fill="#13b0f4" fill-opacity="0.22" />
-        </g>
-      </svg>
-      <div class="absolute inset-0 hero-vignette"></div>
-    </div>
-
-    <!-- Side Coordinates (Desktop) -->
-    <div class="hidden xl:block fixed left-5 top-1/2 -translate-y-1/2 z-20 vertical-label font-mono text-[9px] tracking-[0.35em] text-ivory/35 uppercase pointer-events-none">
-      18.5204° N, 73.8567° E — PUNE, IN
-    </div>
-
-    <!-- Hero Top Metadata Row -->
-    <div class="relative z-10 max-w-[1440px] w-full mx-auto px-6 md:px-10 pt-6 flex items-center justify-between font-mono text-[10px] tracking-[0.26em] uppercase text-ivory/60">
-      <div class="flex items-center gap-2.5">
-        <span class="w-1.5 h-1.5 bg-gold"></span>
-        <span>EST. 2020 — DIGITAL PRODUCT ATELIER</span>
       </div>
-      <div class="hidden sm:block text-gold">[ EDITION 2026 ]</div>
-    </div>
+    </header>
 
-    <!-- Hero Monumental Headline -->
-    <div id="hero-copy" class="relative z-10 max-w-[1440px] w-full mx-auto px-6 md:px-10 my-auto py-16">
-      <div class="max-w-6xl">
-        <p class="hero-stagger font-mono text-[11px] sm:text-xs tracking-[0.28em] uppercase text-gold mb-6">
-          CutBlend Productions // Web &amp; Product Arm
-        </p>
+    <!-- HERO: Avant-Garde Cinema Aperture & Kinetic Typography -->
+    <section
+      id="top"
+      class="relative min-h-screen flex flex-col justify-between pt-24 pb-10 overflow-hidden border-b border-antique/25"
+    >
+      <!-- Anime.js v4 Full-Bleed Architectural SVG Layer -->
+      <div
+        id="hero-parallax-bg"
+        class="absolute inset-0 pointer-events-none select-none overflow-hidden"
+      >
+        <svg
+          id="hero-svg"
+          class="w-full h-full opacity-90"
+          viewBox="0 0 1440 900"
+          preserveAspectRatio="xMidYMid slice"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <!-- Corner Viewfinder Brackets -->
+          <path
+            class="drawable-path stroke-antique/80"
+            stroke-width="1.2"
+            d="M 60 170 L 60 70 L 160 70"
+          />
+          <path
+            class="drawable-path stroke-antique/80"
+            stroke-width="1.2"
+            d="M 1380 170 L 1380 70 L 1280 70"
+          />
+          <path
+            class="drawable-path stroke-antique/80"
+            stroke-width="1.2"
+            d="M 60 730 L 60 830 L 160 830"
+          />
+          <path
+            class="drawable-path stroke-antique/80"
+            stroke-width="1.2"
+            d="M 1380 730 L 1380 830 L 1280 830"
+          />
 
-        <h1 class="font-display font-bold uppercase tracking-[-0.035em] leading-[0.94] text-[clamp(3.2rem,9.2vw,8.6rem)]">
-          <span class="line-mask"><span class="hero-line block">We Craft</span></span>
-          <span class="line-mask">
-            <span class="hero-line block flex flex-wrap items-baseline gap-x-5">
-              <span class="font-serif italic font-normal text-gold normal-case tracking-normal text-[clamp(3.8rem,10.6vw,9.8rem)] leading-[0.88]">digital</span>
-              <span class="text-outline">cinema</span>
-            </span>
-          </span>
-          <span class="line-mask"><span class="hero-line block">&amp; software.</span></span>
-        </h1>
+          <!-- Diagonal Editorial Hairlines -->
+          <line
+            class="drawable-path stroke-antique/35"
+            stroke-width="1"
+            x1="0"
+            y1="820"
+            x2="1440"
+            y2="80"
+          />
+          <line
+            class="drawable-path stroke-antique/25"
+            stroke-width="1"
+            x1="80"
+            y1="0"
+            x2="1360"
+            y2="900"
+          />
+          <line
+            class="drawable-path stroke-antique/20"
+            stroke-width="1"
+            x1="720"
+            y1="40"
+            x2="720"
+            y2="860"
+          />
 
-        <div class="mt-10 md:mt-14 grid grid-cols-1 md:grid-cols-12 gap-8 items-end">
-          <p class="hero-stagger md:col-span-6 lg:col-span-5 text-sm sm:text-base text-ivory/72 leading-relaxed font-light">
-            From high-converting brand flagships to AI-powered platforms and digital storefronts—we turn ambitious ideas into sculptural, revenue-ready products that win customers.
+          <!-- Concentric Camera Aperture -->
+          <g id="hero-aperture" style="transform-origin: 720px 450px">
+            <circle
+              class="drawable-path stroke-gold/45"
+              stroke-width="1.1"
+              cx="720"
+              cy="450"
+              r="195"
+            />
+            <circle
+              class="drawable-path stroke-antique/35"
+              stroke-width="1"
+              stroke-dasharray="4 10"
+              cx="720"
+              cy="450"
+              r="285"
+            />
+            <circle
+              class="drawable-path stroke-ivory/15"
+              stroke-width="0.8"
+              cx="720"
+              cy="450"
+              r="370"
+            />
+          </g>
+
+          <!-- Motion Path Wireframe Rails -->
+          <path
+            id="rail-1"
+            d="M -80 260 Q 380 180 720 450 T 1520 290"
+            stroke="#0D85BC"
+            stroke-opacity="0.38"
+            stroke-width="1"
+          />
+          <path
+            id="rail-2"
+            d="M -80 680 Q 480 560 720 450 T 1520 640"
+            stroke="#0D85BC"
+            stroke-opacity="0.32"
+            stroke-width="1"
+          />
+          <path
+            id="rail-3"
+            d="M 180 -60 Q 580 250 720 450 T 1260 960"
+            stroke="#13b0f4"
+            stroke-opacity="0.22"
+            stroke-width="1"
+          />
+
+          <!-- Drifting Glowing Signal Pulses -->
+          <g id="pulse-1">
+            <circle r="4.5" fill="#13b0f4" />
+            <circle r="13" fill="#13b0f4" fill-opacity="0.22" />
+          </g>
+          <g id="pulse-2">
+            <circle r="4" fill="#13b0f4" />
+            <circle r="11" fill="#13b0f4" fill-opacity="0.2" />
+          </g>
+          <g id="pulse-3">
+            <circle r="3" fill="#F5F2EB" />
+            <circle r="10" fill="#13b0f4" fill-opacity="0.22" />
+          </g>
+        </svg>
+        <div class="absolute inset-0 hero-vignette"></div>
+      </div>
+
+      <!-- Side Coordinates (Desktop) -->
+      <div
+        class="hidden xl:block fixed left-5 top-1/2 -translate-y-1/2 z-20 vertical-label font-mono text-[9px] tracking-[0.35em] text-ivory/35 uppercase pointer-events-none"
+      >
+        18.5204° N, 73.8567° E — PUNE, IN
+      </div>
+
+      <!-- Hero Top Metadata Row -->
+      <div
+        class="relative z-10 max-w-[1440px] w-full mx-auto px-6 md:px-10 pt-6 flex items-center justify-between font-mono text-[10px] tracking-[0.26em] uppercase text-ivory/60"
+      >
+        <div class="flex items-center gap-2.5">
+          <span class="w-1.5 h-1.5 bg-gold"></span>
+          <span>EST. 2020 — DIGITAL PRODUCT ATELIER</span>
+        </div>
+        <div class="hidden sm:block text-gold">[ EDITION 2026 ]</div>
+      </div>
+
+      <!-- Hero Monumental Headline -->
+      <div
+        id="hero-copy"
+        class="relative z-10 max-w-[1440px] w-full mx-auto px-6 md:px-10 my-auto py-16"
+      >
+        <div class="max-w-6xl">
+          <p
+            class="hero-stagger font-mono text-[11px] sm:text-xs tracking-[0.28em] uppercase text-gold mb-6"
+          >
+            CutBlend Productions // Web &amp; Product Arm
           </p>
 
-          <div class="hero-stagger md:col-span-6 lg:col-span-7 flex flex-wrap md:justify-end gap-4">
-            <a href="#contact" class="hover-target px-8 py-4 bg-gold text-obsidian font-display font-bold text-xs tracking-[0.22em] uppercase hover:bg-ivory transition-colors">
-              Start a Project
-            </a>
-            <a href="#work" class="hover-target px-8 py-4 border border-antique/80 text-ivory font-display font-semibold text-xs tracking-[0.22em] uppercase hover:border-gold hover:text-gold transition-colors">
-              View Archive (09)
-            </a>
+          <h1
+            class="font-display font-bold uppercase tracking-[-0.035em] leading-[0.94] text-[clamp(3.2rem,9.2vw,8.6rem)]"
+          >
+            <span class="line-mask"
+              ><span class="hero-line block">We Craft</span></span
+            >
+            <span class="line-mask">
+              <span
+                class="hero-line block flex flex-wrap items-baseline gap-x-5"
+              >
+                <span
+                  class="font-serif italic font-normal text-gold normal-case tracking-normal text-[clamp(3.8rem,10.6vw,9.8rem)] leading-[0.88]"
+                  >digital</span
+                >
+                <span class="text-outline">cinema</span>
+              </span>
+            </span>
+            <span class="line-mask"
+              ><span class="hero-line block">&amp; software.</span></span
+            >
+          </h1>
+
+          <div
+            class="mt-10 md:mt-14 grid grid-cols-1 md:grid-cols-12 gap-8 items-end"
+          >
+            <p
+              class="hero-stagger md:col-span-6 lg:col-span-5 text-sm sm:text-base text-ivory/72 leading-relaxed font-light"
+            >
+              From high-converting brand flagships to AI-powered platforms and
+              digital storefronts—we turn ambitious ideas into sculptural,
+              revenue-ready products that win customers.
+            </p>
+
+            <div
+              class="hero-stagger md:col-span-6 lg:col-span-7 flex flex-wrap md:justify-end gap-4"
+            >
+              <a
+                href="#contact"
+                class="hover-target px-8 py-4 bg-gold text-obsidian font-display font-bold text-xs tracking-[0.22em] uppercase hover:bg-ivory transition-colors"
+              >
+                Start a Project
+              </a>
+              <a
+                href="#work"
+                class="hover-target px-8 py-4 border border-antique/80 text-ivory font-display font-semibold text-xs tracking-[0.22em] uppercase hover:border-gold hover:text-gold transition-colors"
+              >
+                View Archive (09)
+              </a>
+            </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- Hero Bottom Scroll Cue -->
-    <div class="relative z-10 max-w-[1440px] w-full mx-auto px-6 md:px-10 flex items-center justify-between font-mono text-[10px] tracking-[0.26em] uppercase text-ivory/50">
-      <span>Scroll to explore</span>
-      <div class="flex items-center gap-3">
-        <span class="w-12 h-[1px] bg-antique/70"></span>
-        <span class="text-gold">↓</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Kinetic Scroll-Linked Manifesto Band -->
-  <section id="manifesto" class="relative py-24 md:py-36 overflow-hidden border-b border-antique/25 bg-surface/70">
-    <div class="space-y-2 md:space-y-4 select-none pointer-events-none">
-      <div id="drift-row-1" class="whitespace-nowrap font-display font-bold text-[clamp(2.8rem,8.5vw,7.5rem)] leading-none tracking-[-0.04em] uppercase text-ivory/90">
-        STRATEGY <span class="font-serif italic font-normal text-gold lowercase">meets</span> EXECUTION &nbsp;•&nbsp; DESIGN <span class="text-outline">THAT</span> CONVERTS &nbsp;•&nbsp;
-      </div>
-      <div id="drift-row-2" class="whitespace-nowrap font-display font-bold text-[clamp(2.8rem,8.5vw,7.5rem)] leading-none tracking-[-0.04em] uppercase text-outline-blue -ml-32">
-        WEB APPS &nbsp;•&nbsp; AI WORKFLOWS &nbsp;•&nbsp; E-COMMERCE &nbsp;•&nbsp; SUBSCRIBER PLATFORMS &nbsp;•&nbsp;
-      </div>
-    </div>
-
-    <div class="max-w-[1440px] mx-auto px-6 md:px-10 mt-16 md:mt-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-      <div class="lg:col-span-4 font-mono text-[11px] tracking-[0.25em] uppercase text-gold reveal-up">
-        [ MANIFESTO // CUTBLEND ]
-      </div>
-      <div class="lg:col-span-8 reveal-up">
-        <p class="font-serif text-3xl sm:text-5xl lg:text-[3.4rem] leading-[1.12] text-ivory/95">
-          We don't ship cookie-cutter templates. We engineer <span class="italic text-gold">sharp, memorable digital products</span> built to turn first-time visitors into loyal customers.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Monumental Metrics Strip -->
-  <section id="metrics" class="border-b border-antique/25 bg-obsidian">
-    <div class="max-w-[1440px] mx-auto px-6 md:px-10 py-20 md:py-24 grid grid-cols-2 lg:grid-cols-4 gap-y-12 gap-x-8">
-      <div class="reveal-up border-l border-antique/50 pl-6">
-        <div class="font-display font-bold text-5xl sm:text-6xl lg:text-7xl text-gold leading-none">
-          <span class="counter" data-target="9">0</span>+
+      <!-- Hero Bottom Scroll Cue -->
+      <div
+        class="relative z-10 max-w-[1440px] w-full mx-auto px-6 md:px-10 flex items-center justify-between font-mono text-[10px] tracking-[0.26em] uppercase text-ivory/50"
+      >
+        <span>Scroll to explore</span>
+        <div class="flex items-center gap-3">
+          <span class="w-12 h-[1px] bg-antique/70"></span>
+          <span class="text-gold">↓</span>
         </div>
-        <div class="font-mono text-[10px] tracking-[0.24em] uppercase text-ivory/55 mt-4">Shipped Products</div>
       </div>
-      <div class="reveal-up border-l border-antique/50 pl-6">
-        <div class="font-display font-bold text-5xl sm:text-6xl lg:text-7xl text-ivory leading-none">
-          <span class="counter" data-target="4">0</span>+
-        </div>
-        <div class="font-mono text-[10px] tracking-[0.24em] uppercase text-ivory/55 mt-4">Years Crafting</div>
-      </div>
-      <div class="reveal-up border-l border-antique/50 pl-6">
-        <div class="font-display font-bold text-5xl sm:text-6xl lg:text-7xl text-gold leading-none">
-          <span class="counter" data-target="15">0</span>+
-        </div>
-        <div class="font-mono text-[10px] tracking-[0.24em] uppercase text-ivory/55 mt-4">Modules Per Suite</div>
-      </div>
-      <div class="reveal-up border-l border-antique/50 pl-6">
-        <div class="font-display font-bold text-5xl sm:text-6xl lg:text-7xl text-ivory leading-none">
-          <span class="counter" data-target="100">0</span>%
-        </div>
-        <div class="font-mono text-[10px] tracking-[0.24em] uppercase text-ivory/55 mt-4">Responsive Craft</div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 01 // Asymmetric Editorial Work Archive -->
-  <section id="work" class="relative py-28 md:py-36 max-w-[1440px] mx-auto px-6 md:px-10 overflow-hidden">
-    <!-- Giant Parallax Background Numeral -->
-    <div id="bg-num-01" class="pointer-events-none select-none absolute -top-6 right-4 md:right-12 font-display font-bold text-[10rem] md:text-[20rem] leading-none text-outline opacity-35">
-      01
-    </div>
+    <!-- Kinetic Scroll-Linked Manifesto Band -->
+    <section
+      id="manifesto"
+      class="relative py-24 md:py-36 overflow-hidden border-b border-antique/25 bg-surface/70"
+    >
+      <div class="space-y-2 md:space-y-4 select-none pointer-events-none">
+        <div
+          id="drift-row-1"
+          class="whitespace-nowrap font-display font-bold text-[clamp(2.8rem,8.5vw,7.5rem)] leading-none tracking-[-0.04em] uppercase text-ivory/90"
+        >
+          STRATEGY
+          <span class="font-serif italic font-normal text-gold lowercase"
+            >meets</span
+          >
+          EXECUTION &nbsp;•&nbsp; DESIGN
+          <span class="text-outline">THAT</span> CONVERTS &nbsp;•&nbsp;
+        </div>
+        <div
+          id="drift-row-2"
+          class="whitespace-nowrap font-display font-bold text-[clamp(2.8rem,8.5vw,7.5rem)] leading-none tracking-[-0.04em] uppercase text-outline-blue -ml-32"
+        >
+          WEB APPS &nbsp;•&nbsp; AI WORKFLOWS &nbsp;•&nbsp; E-COMMERCE
+          &nbsp;•&nbsp; SUBSCRIBER PLATFORMS &nbsp;•&nbsp;
+        </div>
+      </div>
 
-    <div class="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
-      <div class="reveal-up">
-        <span class="font-mono text-[11px] tracking-[0.28em] uppercase text-gold">01 // Selected Archive</span>
-        <h2 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl uppercase tracking-[-0.03em] leading-[0.96] mt-4">
-          Proven digital <span class="font-serif italic font-normal text-gold normal-case tracking-normal">products</span>
+      <div
+        class="max-w-[1440px] mx-auto px-6 md:px-10 mt-16 md:mt-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start"
+      >
+        <div
+          class="lg:col-span-4 font-mono text-[11px] tracking-[0.25em] uppercase text-gold reveal-up"
+        >
+          [ MANIFESTO // CUTBLEND ]
+        </div>
+        <div class="lg:col-span-8 reveal-up">
+          <p
+            class="font-serif text-3xl sm:text-5xl lg:text-[3.4rem] leading-[1.12] text-ivory/95"
+          >
+            We don't ship cookie-cutter templates. We engineer
+            <span class="italic text-gold"
+              >sharp, memorable digital products</span
+            >
+            built to turn first-time visitors into loyal customers.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Monumental Metrics Strip -->
+    <section id="metrics" class="border-b border-antique/25 bg-obsidian">
+      <div
+        class="max-w-[1440px] mx-auto px-6 md:px-10 py-20 md:py-24 grid grid-cols-2 lg:grid-cols-4 gap-y-12 gap-x-8"
+      >
+        <div class="reveal-up border-l border-antique/50 pl-6">
+          <div
+            class="font-display font-bold text-5xl sm:text-6xl lg:text-7xl text-gold leading-none"
+          >
+            <span class="counter" data-target="9">0</span>+
+          </div>
+          <div
+            class="font-mono text-[10px] tracking-[0.24em] uppercase text-ivory/55 mt-4"
+          >
+            Shipped Products
+          </div>
+        </div>
+        <div class="reveal-up border-l border-antique/50 pl-6">
+          <div
+            class="font-display font-bold text-5xl sm:text-6xl lg:text-7xl text-ivory leading-none"
+          >
+            <span class="counter" data-target="4">0</span>+
+          </div>
+          <div
+            class="font-mono text-[10px] tracking-[0.24em] uppercase text-ivory/55 mt-4"
+          >
+            Years Crafting
+          </div>
+        </div>
+        <div class="reveal-up border-l border-antique/50 pl-6">
+          <div
+            class="font-display font-bold text-5xl sm:text-6xl lg:text-7xl text-gold leading-none"
+          >
+            <span class="counter" data-target="15">0</span>+
+          </div>
+          <div
+            class="font-mono text-[10px] tracking-[0.24em] uppercase text-ivory/55 mt-4"
+          >
+            Modules Per Suite
+          </div>
+        </div>
+        <div class="reveal-up border-l border-antique/50 pl-6">
+          <div
+            class="font-display font-bold text-5xl sm:text-6xl lg:text-7xl text-ivory leading-none"
+          >
+            <span class="counter" data-target="100">0</span>%
+          </div>
+          <div
+            class="font-mono text-[10px] tracking-[0.24em] uppercase text-ivory/55 mt-4"
+          >
+            Responsive Craft
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 // Asymmetric Editorial Work Archive -->
+    <section
+      id="work"
+      class="relative py-28 md:py-36 max-w-[1440px] mx-auto px-6 md:px-10 overflow-hidden"
+    >
+      <!-- Giant Parallax Background Numeral -->
+      <div
+        id="bg-num-01"
+        class="pointer-events-none select-none absolute -top-6 right-4 md:right-12 font-display font-bold text-[10rem] md:text-[20rem] leading-none text-outline opacity-35"
+      >
+        01
+      </div>
+
+      <div
+        class="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14"
+      >
+        <div class="reveal-up">
+          <span
+            class="font-mono text-[11px] tracking-[0.28em] uppercase text-gold"
+            >01 // Selected Archive</span
+          >
+          <h2
+            class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl uppercase tracking-[-0.03em] leading-[0.96] mt-4"
+          >
+            Proven digital
+            <span
+              class="font-serif italic font-normal text-gold normal-case tracking-normal"
+              >products</span
+            >
+          </h2>
+          <p
+            class="text-sm sm:text-base text-ivory/65 max-w-xl mt-5 font-light"
+          >
+            Real-world web apps, subscriber platforms, and AI products built to
+            scale operations and keep customers coming back.
+          </p>
+        </div>
+
+        <!-- Filter Bar -->
+        <div id="filter-bar" class="reveal-up flex flex-wrap gap-2">
+          <button
+            data-filter="all"
+            class="filter-btn hover-target px-4 py-2.5 font-mono text-[10px] tracking-[0.18em] uppercase border border-gold bg-gold text-obsidian transition-colors"
+          >
+            ALL (9)
+          </button>
+          <button
+            data-filter="saas"
+            class="filter-btn hover-target px-4 py-2.5 font-mono text-[10px] tracking-[0.18em] uppercase border border-antique/50 text-ivory/75 hover:border-gold hover:text-gold transition-colors"
+          >
+            SAAS &amp; APPS
+          </button>
+          <button
+            data-filter="ai"
+            class="filter-btn hover-target px-4 py-2.5 font-mono text-[10px] tracking-[0.18em] uppercase border border-antique/50 text-ivory/75 hover:border-gold hover:text-gold transition-colors"
+          >
+            AI &amp; AUTO
+          </button>
+          <button
+            data-filter="commerce"
+            class="filter-btn hover-target px-4 py-2.5 font-mono text-[10px] tracking-[0.18em] uppercase border border-antique/50 text-ivory/75 hover:border-gold hover:text-gold transition-colors"
+          >
+            COMMERCE
+          </button>
+          <button
+            data-filter="enterprise"
+            class="filter-btn hover-target px-4 py-2.5 font-mono text-[10px] tracking-[0.18em] uppercase border border-antique/50 text-ivory/75 hover:border-gold hover:text-gold transition-colors"
+          >
+            ENTERPRISE
+          </button>
+        </div>
+      </div>
+
+      <div class="draw-rule h-[1px] w-full bg-antique/40 mb-14"></div>
+
+      <!-- Dynamic Asymmetric Project Grid -->
+      <div
+        id="projects-grid"
+        class="grid grid-cols-1 md:grid-cols-12 gap-7"
+      ></div>
+    </section>
+
+    <!-- 02 // Editorial Services Rows -->
+    <section
+      id="services"
+      class="relative py-28 md:py-36 bg-surface border-y border-antique/25 overflow-hidden"
+    >
+      <div
+        id="bg-num-02"
+        class="pointer-events-none select-none absolute -top-8 left-4 md:left-10 font-display font-bold text-[10rem] md:text-[20rem] leading-none text-outline opacity-30"
+      >
+        02
+      </div>
+
+      <div class="relative z-10 max-w-[1440px] mx-auto px-6 md:px-10">
+        <div
+          class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 reveal-up"
+        >
+          <div>
+            <span
+              class="font-mono text-[11px] tracking-[0.28em] uppercase text-gold"
+              >02 // Capabilities &amp; Offerings</span
+            >
+            <h2
+              class="font-display font-bold text-4xl sm:text-6xl uppercase tracking-[-0.03em] mt-4"
+            >
+              What we
+              <span class="font-serif italic font-normal text-gold normal-case"
+                >build</span
+              >
+            </h2>
+          </div>
+          <p
+            class="font-mono text-[11px] tracking-[0.2em] uppercase text-ivory/50"
+          >
+            [ END-TO-END DIGITAL PRODUCTION ]
+          </p>
+        </div>
+
+        <div class="border-t border-antique/35">
+          <!-- Row 1 -->
+          <div
+            class="service-row reveal-up group border-b border-antique/35 py-10 md:py-14 px-2 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
+          >
+            <div
+              class="lg:col-span-1 font-mono text-xs text-gold tracking-[0.2em]"
+            >
+              01
+            </div>
+            <div class="lg:col-span-5">
+              <h3
+                class="service-title font-display font-bold text-2xl sm:text-4xl uppercase tracking-tight"
+              >
+                Brand Websites &amp; Funnels
+              </h3>
+            </div>
+            <div
+              class="lg:col-span-5 text-sm sm:text-base text-ivory/70 leading-relaxed font-light"
+            >
+              Sculptural, high-speed flagships engineered to convert visitors
+              into paying clients—crafted seamlessly for every screen.
+            </div>
+            <div
+              class="lg:col-span-1 flex lg:justify-end text-gold font-mono text-lg"
+            >
+              ↗
+            </div>
+          </div>
+
+          <!-- Row 2 -->
+          <div
+            class="service-row reveal-up group border-b border-antique/35 py-10 md:py-14 px-2 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
+          >
+            <div
+              class="lg:col-span-1 font-mono text-xs text-gold tracking-[0.2em]"
+            >
+              02
+            </div>
+            <div class="lg:col-span-5">
+              <h3
+                class="service-title font-display font-bold text-2xl sm:text-4xl uppercase tracking-tight"
+              >
+                Custom Web Apps &amp; SaaS
+              </h3>
+            </div>
+            <div
+              class="lg:col-span-5 text-sm sm:text-base text-ivory/70 leading-relaxed font-light"
+            >
+              Subscriber portals, booking engines, client dashboards, and
+              internal tools built to automate your day-to-day operations.
+            </div>
+            <div
+              class="lg:col-span-1 flex lg:justify-end text-gold font-mono text-lg"
+            >
+              ↗
+            </div>
+          </div>
+
+          <!-- Row 3 -->
+          <div
+            class="service-row reveal-up group border-b border-antique/35 py-10 md:py-14 px-2 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
+          >
+            <div
+              class="lg:col-span-1 font-mono text-xs text-gold tracking-[0.2em]"
+            >
+              03
+            </div>
+            <div class="lg:col-span-5">
+              <h3
+                class="service-title font-display font-bold text-2xl sm:text-4xl uppercase tracking-tight"
+              >
+                E-Commerce &amp; AI Tools
+              </h3>
+            </div>
+            <div
+              class="lg:col-span-5 text-sm sm:text-base text-ivory/70 leading-relaxed font-light"
+            >
+              High-converting online stores with smooth checkout, inventory
+              oversight, and smart AI assistants that save hours every week.
+            </div>
+            <div
+              class="lg:col-span-1 flex lg:justify-end text-gold font-mono text-lg"
+            >
+              ↗
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 // Craft Blueprint -->
+    <section
+      id="capabilities"
+      class="relative py-28 md:py-36 max-w-[1440px] mx-auto px-6 md:px-10"
+    >
+      <div class="max-w-2xl mb-16 reveal-up">
+        <span
+          class="font-mono text-[11px] tracking-[0.28em] uppercase text-gold"
+          >03 // How We Deliver</span
+        >
+        <h2
+          class="font-display font-bold text-4xl sm:text-6xl uppercase tracking-[-0.03em] mt-4"
+        >
+          Built to feel
+          <span class="font-serif italic font-normal text-gold normal-case"
+            >effortless</span
+          >
         </h2>
-        <p class="text-sm sm:text-base text-ivory/65 max-w-xl mt-5 font-light">
-          Real-world web apps, subscriber platforms, and AI products built to scale operations and keep customers coming back.
-        </p>
       </div>
 
-      <!-- Filter Bar -->
-      <div id="filter-bar" class="reveal-up flex flex-wrap gap-2">
-        <button data-filter="all" class="filter-btn hover-target px-4 py-2.5 font-mono text-[10px] tracking-[0.18em] uppercase border border-gold bg-gold text-obsidian transition-colors">
-          ALL (9)
-        </button>
-        <button data-filter="saas" class="filter-btn hover-target px-4 py-2.5 font-mono text-[10px] tracking-[0.18em] uppercase border border-antique/50 text-ivory/75 hover:border-gold hover:text-gold transition-colors">
-          SAAS &amp; APPS
-        </button>
-        <button data-filter="ai" class="filter-btn hover-target px-4 py-2.5 font-mono text-[10px] tracking-[0.18em] uppercase border border-antique/50 text-ivory/75 hover:border-gold hover:text-gold transition-colors">
-          AI &amp; AUTO
-        </button>
-        <button data-filter="commerce" class="filter-btn hover-target px-4 py-2.5 font-mono text-[10px] tracking-[0.18em] uppercase border border-antique/50 text-ivory/75 hover:border-gold hover:text-gold transition-colors">
-          COMMERCE
-        </button>
-        <button data-filter="enterprise" class="filter-btn hover-target px-4 py-2.5 font-mono text-[10px] tracking-[0.18em] uppercase border border-antique/50 text-ivory/75 hover:border-gold hover:text-gold transition-colors">
-          ENTERPRISE
-        </button>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <div
+          class="reveal-scale relative p-9 border border-antique/40 bg-charcoal/55 hover:border-gold transition-colors"
+        >
+          <span class="reticle-tl"></span><span class="reticle-br"></span>
+          <div
+            class="font-mono text-[10px] tracking-[0.25em] uppercase text-gold mb-6"
+          >
+            01 // Experience &amp; Motion
+          </div>
+          <ul class="space-y-3.5 text-sm text-ivory/75 font-light">
+            <li class="flex gap-3">
+              <span class="text-gold font-mono">—</span>Mobile-first editorial
+              layouts
+            </li>
+            <li class="flex gap-3">
+              <span class="text-gold font-mono">—</span>Bespoke scroll
+              choreography
+            </li>
+            <li class="flex gap-3">
+              <span class="text-gold font-mono">—</span>Buyer-focused navigation
+              flows
+            </li>
+            <li class="flex gap-3">
+              <span class="text-gold font-mono">—</span>Instant loads on every
+              network
+            </li>
+          </ul>
+        </div>
+
+        <div
+          class="reveal-scale relative p-9 border border-antique/40 bg-charcoal/55 hover:border-gold transition-colors md:mt-8"
+        >
+          <span class="reticle-tl"></span><span class="reticle-br"></span>
+          <div
+            class="font-mono text-[10px] tracking-[0.25em] uppercase text-gold mb-6"
+          >
+            02 // Business Automation
+          </div>
+          <ul class="space-y-3.5 text-sm text-ivory/75 font-light">
+            <li class="flex gap-3">
+              <span class="text-gold font-mono">—</span>Online payments &amp;
+              invoicing
+            </li>
+            <li class="flex gap-3">
+              <span class="text-gold font-mono">—</span>Subscriber logins &amp;
+              portals
+            </li>
+            <li class="flex gap-3">
+              <span class="text-gold font-mono">—</span>Lead capture &amp;
+              auto-outreach
+            </li>
+            <li class="flex gap-3">
+              <span class="text-gold font-mono">—</span>Real-time ops dashboards
+            </li>
+          </ul>
+        </div>
+
+        <div
+          class="reveal-scale relative p-9 border border-antique/40 bg-charcoal/55 hover:border-gold transition-colors md:mt-16"
+        >
+          <span class="reticle-tl"></span><span class="reticle-br"></span>
+          <div
+            class="font-mono text-[10px] tracking-[0.25em] uppercase text-gold mb-6"
+          >
+            03 // Scale &amp; Reliability
+          </div>
+          <ul class="space-y-3.5 text-sm text-ivory/75 font-light">
+            <li class="flex gap-3">
+              <span class="text-gold font-mono">—</span>Resilient cloud
+              infrastructure
+            </li>
+            <li class="flex gap-3">
+              <span class="text-gold font-mono">—</span>Secure customer data
+              controls
+            </li>
+            <li class="flex gap-3">
+              <span class="text-gold font-mono">—</span>Analytics &amp;
+              conversion tracking
+            </li>
+            <li class="flex gap-3">
+              <span class="text-gold font-mono">—</span>Ready to scale with your
+              brand
+            </li>
+          </ul>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="draw-rule h-[1px] w-full bg-antique/40 mb-14"></div>
+    <!-- 04 // Monumental Credentials -->
+    <section
+      id="credentials"
+      class="relative py-28 md:py-36 bg-surface border-y border-antique/25 overflow-hidden"
+    >
+      <div
+        id="bg-num-04"
+        class="pointer-events-none select-none absolute -bottom-10 right-4 md:right-10 font-display font-bold text-[10rem] md:text-[20rem] leading-none text-outline opacity-30"
+      >
+        04
+      </div>
 
-    <!-- Dynamic Asymmetric Project Grid -->
-    <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-12 gap-7"></div>
-  </section>
-
-  <!-- 02 // Editorial Services Rows -->
-  <section id="services" class="relative py-28 md:py-36 bg-surface border-y border-antique/25 overflow-hidden">
-    <div id="bg-num-02" class="pointer-events-none select-none absolute -top-8 left-4 md:left-10 font-display font-bold text-[10rem] md:text-[20rem] leading-none text-outline opacity-30">
-      02
-    </div>
-
-    <div class="relative z-10 max-w-[1440px] mx-auto px-6 md:px-10">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 reveal-up">
-        <div>
-          <span class="font-mono text-[11px] tracking-[0.28em] uppercase text-gold">02 // Capabilities &amp; Offerings</span>
-          <h2 class="font-display font-bold text-4xl sm:text-6xl uppercase tracking-[-0.03em] mt-4">
-            What we <span class="font-serif italic font-normal text-gold normal-case">build</span>
+      <div class="relative z-10 max-w-[1440px] mx-auto px-6 md:px-10">
+        <div class="max-w-2xl mb-16 reveal-up">
+          <span
+            class="font-mono text-[11px] tracking-[0.28em] uppercase text-gold"
+            >04 // Leadership &amp; Recognition</span
+          >
+          <h2
+            class="font-display font-bold text-4xl sm:text-6xl uppercase tracking-[-0.03em] mt-4"
+          >
+            Trusted
+            <span class="font-serif italic font-normal text-gold normal-case"
+              >track record</span
+            >
           </h2>
         </div>
-        <p class="font-mono text-[11px] tracking-[0.2em] uppercase text-ivory/50">[ END-TO-END DIGITAL PRODUCTION ]</p>
-      </div>
 
-      <div class="border-t border-antique/35">
-        <!-- Row 1 -->
-        <div class="service-row reveal-up group border-b border-antique/35 py-10 md:py-14 px-2 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div class="lg:col-span-1 font-mono text-xs text-gold tracking-[0.2em]">01</div>
-          <div class="lg:col-span-5">
-            <h3 class="service-title font-display font-bold text-2xl sm:text-4xl uppercase tracking-tight">Brand Websites &amp; Funnels</h3>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div
+            class="reveal-scale group relative p-10 md:p-12 bg-obsidian border border-antique/45 hover:border-gold transition-colors"
+          >
+            <span class="reticle-tl"></span><span class="reticle-br"></span>
+            <div
+              class="font-mono text-[10px] tracking-[0.26em] uppercase text-gold mb-5"
+            >
+              National Recognition
+            </div>
+            <h3
+              class="font-display font-bold text-3xl sm:text-4xl text-ivory leading-tight mb-5"
+            >
+              Smart India Hackathon National Gold Winner
+            </h3>
+            <p
+              class="text-sm sm:text-base text-ivory/72 leading-relaxed font-light"
+            >
+              Crowned national champion among 100+ university teams across India
+              for building a secure, rapid-deploy communication platform, and
+              mentored a junior team to national gold.
+            </p>
           </div>
-          <div class="lg:col-span-5 text-sm sm:text-base text-ivory/70 leading-relaxed font-light">
-            Sculptural, high-speed flagships engineered to convert visitors into paying clients—crafted seamlessly for every screen.
+
+          <div
+            class="reveal-scale group relative p-10 md:p-12 bg-obsidian border border-antique/45 hover:border-gold transition-colors"
+          >
+            <span class="reticle-tl"></span><span class="reticle-br"></span>
+            <div
+              class="font-mono text-[10px] tracking-[0.26em] uppercase text-gold mb-5"
+            >
+              Startup Leadership
+            </div>
+            <h3
+              class="font-display font-bold text-3xl sm:text-4xl text-ivory leading-tight mb-5"
+            >
+              Tech Lead
+            </h3>
+            <p
+              class="text-sm sm:text-base text-ivory/72 leading-relaxed font-light"
+            >
+              Built an edtech platform for NurtureCult (IIT Kharagpur),
+              delivering the core web app, interactive quiz experience, and lead
+              handling system.
+            </p>
           </div>
-          <div class="lg:col-span-1 flex lg:justify-end text-gold font-mono text-lg">↗</div>
         </div>
-
-        <!-- Row 2 -->
-        <div class="service-row reveal-up group border-b border-antique/35 py-10 md:py-14 px-2 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div class="lg:col-span-1 font-mono text-xs text-gold tracking-[0.2em]">02</div>
-          <div class="lg:col-span-5">
-            <h3 class="service-title font-display font-bold text-2xl sm:text-4xl uppercase tracking-tight">Custom Web Apps &amp; SaaS</h3>
-          </div>
-          <div class="lg:col-span-5 text-sm sm:text-base text-ivory/70 leading-relaxed font-light">
-            Subscriber portals, booking engines, client dashboards, and internal tools built to automate your day-to-day operations.
-          </div>
-          <div class="lg:col-span-1 flex lg:justify-end text-gold font-mono text-lg">↗</div>
-        </div>
-
-        <!-- Row 3 -->
-        <div class="service-row reveal-up group border-b border-antique/35 py-10 md:py-14 px-2 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div class="lg:col-span-1 font-mono text-xs text-gold tracking-[0.2em]">03</div>
-          <div class="lg:col-span-5">
-            <h3 class="service-title font-display font-bold text-2xl sm:text-4xl uppercase tracking-tight">E-Commerce &amp; AI Tools</h3>
-          </div>
-          <div class="lg:col-span-5 text-sm sm:text-base text-ivory/70 leading-relaxed font-light">
-            High-converting online stores with smooth checkout, inventory oversight, and smart AI assistants that save hours every week.
-          </div>
-          <div class="lg:col-span-1 flex lg:justify-end text-gold font-mono text-lg">↗</div>
-        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 03 // Craft Blueprint -->
-  <section id="capabilities" class="relative py-28 md:py-36 max-w-[1440px] mx-auto px-6 md:px-10">
-    <div class="max-w-2xl mb-16 reveal-up">
-      <span class="font-mono text-[11px] tracking-[0.28em] uppercase text-gold">03 // How We Deliver</span>
-      <h2 class="font-display font-bold text-4xl sm:text-6xl uppercase tracking-[-0.03em] mt-4">
-        Built to feel <span class="font-serif italic font-normal text-gold normal-case">effortless</span>
-      </h2>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
-      <div class="reveal-scale relative p-9 border border-antique/40 bg-charcoal/55 hover:border-gold transition-colors">
-        <span class="reticle-tl"></span><span class="reticle-br"></span>
-        <div class="font-mono text-[10px] tracking-[0.25em] uppercase text-gold mb-6">01 // Experience &amp; Motion</div>
-        <ul class="space-y-3.5 text-sm text-ivory/75 font-light">
-          <li class="flex gap-3"><span class="text-gold font-mono">—</span>Mobile-first editorial layouts</li>
-          <li class="flex gap-3"><span class="text-gold font-mono">—</span>Bespoke scroll choreography</li>
-          <li class="flex gap-3"><span class="text-gold font-mono">—</span>Buyer-focused navigation flows</li>
-          <li class="flex gap-3"><span class="text-gold font-mono">—</span>Instant loads on every network</li>
-        </ul>
-      </div>
-
-      <div class="reveal-scale relative p-9 border border-antique/40 bg-charcoal/55 hover:border-gold transition-colors md:mt-8">
-        <span class="reticle-tl"></span><span class="reticle-br"></span>
-        <div class="font-mono text-[10px] tracking-[0.25em] uppercase text-gold mb-6">02 // Business Automation</div>
-        <ul class="space-y-3.5 text-sm text-ivory/75 font-light">
-          <li class="flex gap-3"><span class="text-gold font-mono">—</span>Online payments &amp; invoicing</li>
-          <li class="flex gap-3"><span class="text-gold font-mono">—</span>Subscriber logins &amp; portals</li>
-          <li class="flex gap-3"><span class="text-gold font-mono">—</span>Lead capture &amp; auto-outreach</li>
-          <li class="flex gap-3"><span class="text-gold font-mono">—</span>Real-time ops dashboards</li>
-        </ul>
-      </div>
-
-      <div class="reveal-scale relative p-9 border border-antique/40 bg-charcoal/55 hover:border-gold transition-colors md:mt-16">
-        <span class="reticle-tl"></span><span class="reticle-br"></span>
-        <div class="font-mono text-[10px] tracking-[0.25em] uppercase text-gold mb-6">03 // Scale &amp; Reliability</div>
-        <ul class="space-y-3.5 text-sm text-ivory/75 font-light">
-          <li class="flex gap-3"><span class="text-gold font-mono">—</span>Resilient cloud infrastructure</li>
-          <li class="flex gap-3"><span class="text-gold font-mono">—</span>Secure customer data controls</li>
-          <li class="flex gap-3"><span class="text-gold font-mono">—</span>Analytics &amp; conversion tracking</li>
-          <li class="flex gap-3"><span class="text-gold font-mono">—</span>Ready to scale with your brand</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 // Monumental Credentials -->
-  <section id="credentials" class="relative py-28 md:py-36 bg-surface border-y border-antique/25 overflow-hidden">
-    <div id="bg-num-04" class="pointer-events-none select-none absolute -bottom-10 right-4 md:right-10 font-display font-bold text-[10rem] md:text-[20rem] leading-none text-outline opacity-30">
-      04
-    </div>
-
-    <div class="relative z-10 max-w-[1440px] mx-auto px-6 md:px-10">
-      <div class="max-w-2xl mb-16 reveal-up">
-        <span class="font-mono text-[11px] tracking-[0.28em] uppercase text-gold">04 // Leadership &amp; Recognition</span>
-        <h2 class="font-display font-bold text-4xl sm:text-6xl uppercase tracking-[-0.03em] mt-4">
-          Trusted <span class="font-serif italic font-normal text-gold normal-case">track record</span>
+    <!-- 05 // Dramatic Contact Finale -->
+    <section
+      id="contact"
+      class="relative py-28 md:py-40 max-w-[1440px] mx-auto px-6 md:px-10"
+    >
+      <div class="reveal-up text-center max-w-4xl mx-auto mb-16">
+        <span
+          class="font-mono text-[11px] tracking-[0.28em] uppercase text-gold"
+          >05 // Start a Project</span
+        >
+        <h2
+          class="font-display font-bold text-4xl sm:text-6xl lg:text-8xl uppercase tracking-[-0.035em] leading-[0.95] mt-5"
+        >
+          Let's build something
+          <span
+            class="font-serif italic font-normal text-gold normal-case tracking-normal"
+            >unforgettable.</span
+          >
         </h2>
+        <p
+          class="text-sm sm:text-base text-ivory/65 max-w-lg mx-auto mt-6 font-light"
+        >
+          Reach out directly to discuss your flagship website, custom web app,
+          or digital product with CutBlend Production Studio.
+        </p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <div class="reveal-scale group relative p-10 md:p-12 bg-obsidian border border-antique/45 hover:border-gold transition-colors">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+        <a
+          href="tel:+917387888059"
+          class="reveal-scale hover-target group relative p-10 bg-charcoal/80 border border-antique/50 hover:border-gold transition-colors flex flex-col justify-between min-h-[210px]"
+        >
           <span class="reticle-tl"></span><span class="reticle-br"></span>
-          <div class="font-mono text-[10px] tracking-[0.26em] uppercase text-gold mb-5">National Recognition</div>
-          <h3 class="font-display font-bold text-3xl sm:text-4xl text-ivory leading-tight mb-5">
-            Smart India Hackathon National Gold Winner
-          </h3>
-          <p class="text-sm sm:text-base text-ivory/72 leading-relaxed font-light">
-            Crowned national champion among 100+ university teams across India for building a secure, rapid-deploy communication platform, and mentored a junior team to national gold.
-          </p>
-        </div>
+          <div>
+            <div
+              class="font-mono text-[10px] tracking-[0.26em] uppercase text-gold mb-4"
+            >
+              Phone / WhatsApp
+            </div>
+            <div
+              class="font-display font-bold text-2xl sm:text-4xl text-ivory group-hover:text-gold transition-colors"
+            >
+              +91 73878 88059
+            </div>
+          </div>
+          <div
+            class="mt-8 font-mono text-[11px] tracking-[0.22em] uppercase text-ivory/55 group-hover:text-gold transition-colors flex items-center justify-between"
+          >
+            <span>Call directly</span>
+            <span>↗</span>
+          </div>
+        </a>
 
-        <div class="reveal-scale group relative p-10 md:p-12 bg-obsidian border border-antique/45 hover:border-gold transition-colors">
+        <a
+          href="mailto:sonawanejeet14@gmail.com"
+          class="reveal-scale hover-target group relative p-10 bg-charcoal/80 border border-antique/50 hover:border-gold transition-colors flex flex-col justify-between min-h-[210px]"
+        >
           <span class="reticle-tl"></span><span class="reticle-br"></span>
-          <div class="font-mono text-[10px] tracking-[0.26em] uppercase text-gold mb-5">Startup Leadership</div>
-          <h3 class="font-display font-bold text-3xl sm:text-4xl text-ivory leading-tight mb-5">
-            Tech Lead
-          </h3>
-          <p class="text-sm sm:text-base text-ivory/72 leading-relaxed font-light">
-            Built an edtech platform for NurtureCult (IIT Kharagpur), delivering the core web app, interactive quiz experience, and lead handling system.
-          </p>
+          <div>
+            <div
+              class="font-mono text-[10px] tracking-[0.26em] uppercase text-gold mb-4"
+            >
+              Direct Email
+            </div>
+            <div
+              class="font-display font-bold text-xl sm:text-3xl text-ivory break-all group-hover:text-gold transition-colors"
+            >
+              sonawanejeet14@gmail.com
+            </div>
+          </div>
+          <div
+            class="mt-8 font-mono text-[11px] tracking-[0.22em] uppercase text-ivory/55 group-hover:text-gold transition-colors flex items-center justify-between"
+          >
+            <span>Send a brief</span>
+            <span>↗</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Minimal Marquee Footer -->
+    <footer class="border-t border-antique/25 bg-surface py-10 overflow-hidden">
+      <div
+        class="marquee-track font-mono text-[11px] tracking-[0.28em] uppercase text-ivory/40 mb-8"
+      >
+        <span class="mx-8">CUTBLEND PRODUCTION STUDIO</span
+        ><span class="text-gold">•</span>
+        <span class="mx-8">PUNE, MAHARASHTRA</span
+        ><span class="text-gold">•</span>
+        <span class="mx-8">WEB &amp; DIGITAL PRODUCTS</span
+        ><span class="text-gold">•</span>
+        <span class="mx-8">CUTBLEND PRODUCTION STUDIO</span
+        ><span class="text-gold">•</span>
+        <span class="mx-8">PUNE, MAHARASHTRA</span
+        ><span class="text-gold">•</span>
+        <span class="mx-8">WEB &amp; DIGITAL PRODUCTS</span
+        ><span class="text-gold">•</span>
+      </div>
+      <div
+        class="max-w-[1440px] mx-auto px-6 md:px-10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[10px] tracking-[0.2em] uppercase text-ivory/50"
+      >
+        <div>© 2026 CutBlend Production Studio</div>
+        <div class="flex items-center gap-7">
+          <a href="#work" class="hover:text-gold transition-colors hover-target"
+            >Work</a
+          >
+          <a
+            href="#services"
+            class="hover:text-gold transition-colors hover-target"
+            >Services</a
+          >
+          <a
+            href="#contact"
+            class="hover:text-gold transition-colors hover-target"
+            >Contact</a
+          >
         </div>
       </div>
-    </div>
-  </section>
+    </footer>
 
-  <!-- 05 // Dramatic Contact Finale -->
-  <section id="contact" class="relative py-28 md:py-40 max-w-[1440px] mx-auto px-6 md:px-10">
-    <div class="reveal-up text-center max-w-4xl mx-auto mb-16">
-      <span class="font-mono text-[11px] tracking-[0.28em] uppercase text-gold">05 // Start a Project</span>
-      <h2 class="font-display font-bold text-4xl sm:text-6xl lg:text-8xl uppercase tracking-[-0.035em] leading-[0.95] mt-5">
-        Let's build something <span class="font-serif italic font-normal text-gold normal-case tracking-normal">unforgettable.</span>
-      </h2>
-      <p class="text-sm sm:text-base text-ivory/65 max-w-lg mx-auto mt-6 font-light">
-        Reach out directly to discuss your flagship website, custom web app, or digital product with CutBlend Production Studio.
-      </p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-      <a href="tel:+917387888059" class="reveal-scale hover-target group relative p-10 bg-charcoal/80 border border-antique/50 hover:border-gold transition-colors flex flex-col justify-between min-h-[210px]">
-        <span class="reticle-tl"></span><span class="reticle-br"></span>
-        <div>
-          <div class="font-mono text-[10px] tracking-[0.26em] uppercase text-gold mb-4">Phone / WhatsApp</div>
-          <div class="font-display font-bold text-2xl sm:text-4xl text-ivory group-hover:text-gold transition-colors">+91 73878 88059</div>
-        </div>
-        <div class="mt-8 font-mono text-[11px] tracking-[0.22em] uppercase text-ivory/55 group-hover:text-gold transition-colors flex items-center justify-between">
-          <span>Call directly</span>
-          <span>↗</span>
-        </div>
-      </a>
-
-      <a href="mailto:sonawanejeet14@gmail.com" class="reveal-scale hover-target group relative p-10 bg-charcoal/80 border border-antique/50 hover:border-gold transition-colors flex flex-col justify-between min-h-[210px]">
-        <span class="reticle-tl"></span><span class="reticle-br"></span>
-        <div>
-          <div class="font-mono text-[10px] tracking-[0.26em] uppercase text-gold mb-4">Direct Email</div>
-          <div class="font-display font-bold text-xl sm:text-3xl text-ivory break-all group-hover:text-gold transition-colors">sonawanejeet14@gmail.com</div>
-        </div>
-        <div class="mt-8 font-mono text-[11px] tracking-[0.22em] uppercase text-ivory/55 group-hover:text-gold transition-colors flex items-center justify-between">
-          <span>Send a brief</span>
-          <span>↗</span>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <!-- Minimal Marquee Footer -->
-  <footer class="border-t border-antique/25 bg-surface py-10 overflow-hidden">
-    <div class="marquee-track font-mono text-[11px] tracking-[0.28em] uppercase text-ivory/40 mb-8">
-      <span class="mx-8">CUTBLEND PRODUCTION STUDIO</span><span class="text-gold">•</span>
-      <span class="mx-8">PUNE, MAHARASHTRA</span><span class="text-gold">•</span>
-      <span class="mx-8">WEB &amp; DIGITAL PRODUCTS</span><span class="text-gold">•</span>
-      <span class="mx-8">CUTBLEND PRODUCTION STUDIO</span><span class="text-gold">•</span>
-      <span class="mx-8">PUNE, MAHARASHTRA</span><span class="text-gold">•</span>
-      <span class="mx-8">WEB &amp; DIGITAL PRODUCTS</span><span class="text-gold">•</span>
-    </div>
-    <div class="max-w-[1440px] mx-auto px-6 md:px-10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[10px] tracking-[0.2em] uppercase text-ivory/50">
-      <div>© 2026 CutBlend Production Studio</div>
-      <div class="flex items-center gap-7">
-        <a href="#work" class="hover:text-gold transition-colors hover-target">Work</a>
-        <a href="#services" class="hover:text-gold transition-colors hover-target">Services</a>
-        <a href="#contact" class="hover:text-gold transition-colors hover-target">Contact</a>
+    <!-- Detail Modal -->
+    <div
+      id="project-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/92 backdrop-blur-md p-4 sm:p-6"
+    >
+      <div
+        class="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-surface border border-antique/80"
+      >
+        <button
+          id="close-modal"
+          aria-label="Close modal"
+          class="hover-target absolute top-4 right-4 z-20 w-10 h-10 bg-obsidian/90 border border-antique/70 text-gold hover:bg-gold hover:text-obsidian transition-colors flex items-center justify-center font-mono text-sm"
+        >
+          ✕
+        </button>
+        <div id="modal-body"></div>
       </div>
     </div>
-  </footer>
 
-  <!-- Detail Modal -->
-  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/92 backdrop-blur-md p-4 sm:p-6">
-    <div class="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-surface border border-antique/80">
-      <button id="close-modal" aria-label="Close modal" class="hover-target absolute top-4 right-4 z-20 w-10 h-10 bg-obsidian/90 border border-antique/70 text-gold hover:bg-gold hover:text-obsidian transition-colors flex items-center justify-center font-mono text-sm">
-        ✕
-      </button>
-      <div id="modal-body"></div>
-    </div>
-  </div>
+    <script>
+      const projectsData = [
+        {
+          id: "dotsyndicate",
+          name: "DotSyndicate",
+          role: "Enterprise HR & E-Commerce Platforms",
+          category: "enterprise",
+          categoryLabel: "Enterprise & Infra",
+          period: "Feb 2025 – Jul 2026",
+          url: "https://www.dotsyndicate.com/",
+          domain: "dotsyndicate.com",
+          image: "4FF5B5EA-7047-4571-8CF0-32805ABEB515.png",
+          span: "md:col-span-7",
+          summary:
+            "All-in-one workforce management and multi-brand online storefronts built to run complex operations from one clean dashboard.",
+          highlights: [
+            "15+ connected HR modules including attendance, shifts, payroll expenses, recruitment, and team learning.",
+            "Automated onboarding with instant document scanning to save hours of manual entry.",
+            "Multi-store e-commerce setup with real-time inventory and smooth order processing.",
+            "Video-based e-learning portal designed for fast, reliable playback across devices.",
+          ],
+        },
+        {
+          id: "saral",
+          name: "SARAL",
+          role: "Influencer Marketing Platform",
+          category: "saas",
+          categoryLabel: "SaaS & Consumer Apps",
+          period: "Mar 2024 – Feb 2025",
+          url: "https://www.getsaral.com/",
+          domain: "getsaral.com",
+          image:
+            "https://cdn.prod.website-files.com/65ce4e0201655254962ec579/65fdc64a49437f10bbd9b667_saral-relationships.png",
+          span: "md:col-span-5",
+          summary:
+            "Creator discovery and relationship platform helping brands launch, automate, and scale influencer campaigns without spreadsheets.",
+          highlights: [
+            "Automated creator outreach and direct messaging workflows to boost response rates.",
+            "One-click digital contracts and campaign onboarding for faster brand partnerships.",
+            "Centralized creator CRM tracking conversations, deliverables, and relationship history.",
+            "Built for high-volume e-commerce brands scaling ambassador programs.",
+          ],
+        },
+        {
+          id: "jenni",
+          name: "Jenni AI",
+          role: "AI Writing & Research Assistant",
+          category: "ai",
+          categoryLabel: "AI & Automation",
+          period: "Oct 2022 – Feb 2024",
+          url: "https://jenni.ai/",
+          domain: "jenni.ai",
+          image: "https://pineable.com/uploads/designs/jenni-ai/hero-1.webp",
+          span: "md:col-span-5",
+          summary:
+            "Intelligent writing studio used by researchers and creators worldwide to draft, cite, and refine long-form content faster.",
+          highlights: [
+            "Live AI autocomplete and interactive chat directly inside a smooth document editor.",
+            "Instant citation imports and clean formatting for credible, publish-ready work.",
+            "Frictionless onboarding refined through 15+ live user experiments.",
+            "Fast, distraction-free writing experience built to keep users focused.",
+          ],
+        },
+        {
+          id: "wrp",
+          name: "White River Productions — WRP Digital",
+          role: "Premium Digital Magazine Reader",
+          category: "saas",
+          categoryLabel: "SaaS & Consumer Apps",
+          period: "Featured Product",
+          url: "https://whiteriverproductions.com/account/",
+          domain: "whiteriverproductions.com",
+          image: "89C986BF-FA37-4B05-8382-1328E33E3447.png",
+          span: "md:col-span-7",
+          summary:
+            "Premium subscriber portal and online reader giving enthusiasts instant access to digital magazine editions from any device.",
+          highlights: [
+            "Secure member login and subscription portal for paying readers.",
+            "Crisp, distraction-free digital magazine viewing across desktop and mobile.",
+            "Centralized account management for renewals and digital issue libraries.",
+            "Smooth, reliable access tailored for loyal print and digital communities.",
+          ],
+        },
+        {
+          id: "menstrupedia",
+          name: "Menstrupedia",
+          role: "Shark Tank India Featured Brand",
+          category: "commerce",
+          categoryLabel: "E-Commerce & Marketplaces",
+          period: "Jan 2022 – Mar 2022",
+          url: "http://menstrupedia.com/",
+          domain: "menstrupedia.com",
+          image:
+            "https://image.thum.io/get/width/1200/crop/675/http://menstrupedia.com/",
+          span: "md:col-span-6",
+          summary:
+            "Supply-chain and commerce hub supporting educational products featured on Shark Tank India Season 1.",
+          highlights: [
+            "Real-time order tracking and fulfillment admin panel for smooth deliveries.",
+            "Multiple payment gateway options with automated client invoicing.",
+            "Streamlined inventory oversight built to handle rapid growth in demand.",
+            "Reliable checkout flow designed for everyday buyers and schools.",
+          ],
+        },
+        {
+          id: "homeportal",
+          name: "Homeportal.ca",
+          role: "Toronto Real Estate Search Platform",
+          category: "commerce",
+          categoryLabel: "E-Commerce & Marketplaces",
+          period: "Apr 2021 – Jul 2021",
+          url: "https://homeportal.ca/",
+          domain: "homeportal.ca",
+          image: null,
+          span: "md:col-span-6",
+          summary:
+            "Property discovery web app and lead-handling hub tailored for buyers and agents across the Toronto region.",
+          highlights: [
+            "Fast neighborhood property search designed for quick browsing.",
+            "Built-in lead capture tools routing serious buyer inquiries directly to agents.",
+            "Custom content dashboard allowing teams to update listings effortlessly.",
+            "Clean, trustworthy real estate presentation built for conversions.",
+          ],
+        },
+        {
+          id: "dotproduct",
+          name: "DotProduct Solutions",
+          role: "Property Valuation Platform",
+          category: "saas",
+          categoryLabel: "SaaS & Consumer Apps",
+          period: "Jul 2022 – Aug 2022",
+          url: null,
+          domain: null,
+          image: null,
+          span: "md:col-span-4",
+          summary:
+            "Dedicated real estate valuation product refined for smoother everyday reporting and reliability.",
+          highlights: [
+            "Improved platform stability for property analysts working on live valuations.",
+            "Streamlined existing workflows so teams complete assessments faster.",
+            "Consistent interface performance across desktop browsers.",
+          ],
+        },
+        {
+          id: "acme",
+          name: "Acme Software Solutions",
+          role: "Cluster Monitoring & CMS",
+          category: "enterprise",
+          categoryLabel: "Enterprise & Infra",
+          period: "Aug 2021 – Dec 2021",
+          url: null,
+          domain: null,
+          image: null,
+          span: "md:col-span-4",
+          summary:
+            "Real-time monitoring dashboard and lightweight publishing tool giving teams instant visibility into system health.",
+          highlights: [
+            "Live operational dashboards turning complex status data into clear visuals.",
+            "Role-based team access so the right people see the right controls.",
+            "Fast, low-maintenance content management built for scale.",
+          ],
+        },
+        {
+          id: "nurturecult",
+          name: "NurtureCult (IIT KGP)",
+          role: "EdTech & Interactive Web App",
+          category: "saas",
+          categoryLabel: "SaaS & Consumer Apps",
+          period: "Jan 2020 – Feb 2020",
+          url: null,
+          domain: null,
+          image: null,
+          span: "md:col-span-4",
+          summary:
+            "Interactive startup web app combining a high-converting landing page, quiz platform, and lead capture engine.",
+          highlights: [
+            "Engaging quiz and fantasy sports experiences built to drive user retention.",
+            "Lead handling system capturing and organizing early user signups.",
+            "Recognized for strategic product execution at an IIT Kharagpur startup.",
+          ],
+        },
+      ];
 
-  <script>
-    const projectsData = [
-      {
-        id: 'dotsyndicate',
-        name: 'DotSyndicate',
-        role: 'Enterprise HR & E-Commerce Platforms',
-        category: 'enterprise',
-        categoryLabel: 'Enterprise & Infra',
-        period: 'Feb 2025 – Jul 2026',
-        url: 'https://www.dotsyndicate.com/',
-        domain: 'dotsyndicate.com',
-        image: '4FF5B5EA-7047-4571-8CF0-32805ABEB515.png',
-        span: 'md:col-span-7',
-        summary: 'All-in-one workforce management and multi-brand online storefronts built to run complex operations from one clean dashboard.',
-        highlights: [
-          '15+ connected HR modules including attendance, shifts, payroll expenses, recruitment, and team learning.',
-          'Automated onboarding with instant document scanning to save hours of manual entry.',
-          'Multi-store e-commerce setup with real-time inventory and smooth order processing.',
-          'Video-based e-learning portal designed for fast, reliable playback across devices.'
-        ]
-      },
-      {
-        id: 'saral',
-        name: 'SARAL',
-        role: 'Influencer Marketing Platform',
-        category: 'saas',
-        categoryLabel: 'SaaS & Consumer Apps',
-        period: 'Mar 2024 – Feb 2025',
-        url: 'https://www.getsaral.com/',
-        domain: 'getsaral.com',
-        image: 'https://cdn.prod.website-files.com/65ce4e0201655254962ec579/65fdc64a49437f10bbd9b667_saral-relationships.png',
-        span: 'md:col-span-5',
-        summary: 'Creator discovery and relationship platform helping brands launch, automate, and scale influencer campaigns without spreadsheets.',
-        highlights: [
-          'Automated creator outreach and direct messaging workflows to boost response rates.',
-          'One-click digital contracts and campaign onboarding for faster brand partnerships.',
-          'Centralized creator CRM tracking conversations, deliverables, and relationship history.',
-          'Built for high-volume e-commerce brands scaling ambassador programs.'
-        ]
-      },
-      {
-        id: 'jenni',
-        name: 'Jenni AI',
-        role: 'AI Writing & Research Assistant',
-        category: 'ai',
-        categoryLabel: 'AI & Automation',
-        period: 'Oct 2022 – Feb 2024',
-        url: 'https://jenni.ai/',
-        domain: 'jenni.ai',
-        image: 'https://pineable.com/uploads/designs/jenni-ai/hero-1.webp',
-        span: 'md:col-span-5',
-        summary: 'Intelligent writing studio used by researchers and creators worldwide to draft, cite, and refine long-form content faster.',
-        highlights: [
-          'Live AI autocomplete and interactive chat directly inside a smooth document editor.',
-          'Instant citation imports and clean formatting for credible, publish-ready work.',
-          'Frictionless onboarding refined through 15+ live user experiments.',
-          'Fast, distraction-free writing experience built to keep users focused.'
-        ]
-      },
-      {
-        id: 'wrp',
-        name: 'White River Productions — WRP Digital',
-        role: 'Premium Digital Magazine Reader',
-        category: 'saas',
-        categoryLabel: 'SaaS & Consumer Apps',
-        period: 'Featured Product',
-        url: 'https://whiteriverproductions.com/account/',
-        domain: 'whiteriverproductions.com',
-        image: '89C986BF-FA37-4B05-8382-1328E33E3447.png',
-        span: 'md:col-span-7',
-        summary: 'Premium subscriber portal and online reader giving enthusiasts instant access to digital magazine editions from any device.',
-        highlights: [
-          'Secure member login and subscription portal for paying readers.',
-          'Crisp, distraction-free digital magazine viewing across desktop and mobile.',
-          'Centralized account management for renewals and digital issue libraries.',
-          'Smooth, reliable access tailored for loyal print and digital communities.'
-        ]
-      },
-      {
-        id: 'menstrupedia',
-        name: 'Menstrupedia',
-        role: 'Shark Tank India Featured Brand',
-        category: 'commerce',
-        categoryLabel: 'E-Commerce & Marketplaces',
-        period: 'Jan 2022 – Mar 2022',
-        url: 'http://menstrupedia.com/',
-        domain: 'menstrupedia.com',
-        image: 'https://image.thum.io/get/width/1200/crop/675/http://menstrupedia.com/',
-        span: 'md:col-span-6',
-        summary: 'Supply-chain and commerce hub supporting educational products featured on Shark Tank India Season 1.',
-        highlights: [
-          'Real-time order tracking and fulfillment admin panel for smooth deliveries.',
-          'Multiple payment gateway options with automated client invoicing.',
-          'Streamlined inventory oversight built to handle rapid growth in demand.',
-          'Reliable checkout flow designed for everyday buyers and schools.'
-        ]
-      },
-      {
-        id: 'homeportal',
-        name: 'Homeportal.ca',
-        role: 'Toronto Real Estate Search Platform',
-        category: 'commerce',
-        categoryLabel: 'E-Commerce & Marketplaces',
-        period: 'Apr 2021 – Jul 2021',
-        url: 'https://homeportal.ca/',
-        domain: 'homeportal.ca',
-        image: null,
-        span: 'md:col-span-6',
-        summary: 'Property discovery web app and lead-handling hub tailored for buyers and agents across the Toronto region.',
-        highlights: [
-          'Fast neighborhood property search designed for quick browsing.',
-          'Built-in lead capture tools routing serious buyer inquiries directly to agents.',
-          'Custom content dashboard allowing teams to update listings effortlessly.',
-          'Clean, trustworthy real estate presentation built for conversions.'
-        ]
-      },
-      {
-        id: 'dotproduct',
-        name: 'DotProduct Solutions',
-        role: 'Property Valuation Platform',
-        category: 'saas',
-        categoryLabel: 'SaaS & Consumer Apps',
-        period: 'Jul 2022 – Aug 2022',
-        url: null,
-        domain: null,
-        image: null,
-        span: 'md:col-span-4',
-        summary: 'Dedicated real estate valuation product refined for smoother everyday reporting and reliability.',
-        highlights: [
-          'Improved platform stability for property analysts working on live valuations.',
-          'Streamlined existing workflows so teams complete assessments faster.',
-          'Consistent interface performance across desktop browsers.'
-        ]
-      },
-      {
-        id: 'acme',
-        name: 'Acme Software Solutions',
-        role: 'Cluster Monitoring & CMS',
-        category: 'enterprise',
-        categoryLabel: 'Enterprise & Infra',
-        period: 'Aug 2021 – Dec 2021',
-        url: null,
-        domain: null,
-        image: null,
-        span: 'md:col-span-4',
-        summary: 'Real-time monitoring dashboard and lightweight publishing tool giving teams instant visibility into system health.',
-        highlights: [
-          'Live operational dashboards turning complex status data into clear visuals.',
-          'Role-based team access so the right people see the right controls.',
-          'Fast, low-maintenance content management built for scale.'
-        ]
-      },
-      {
-        id: 'nurturecult',
-        name: 'NurtureCult (IIT KGP)',
-        role: 'EdTech & Interactive Web App',
-        category: 'saas',
-        categoryLabel: 'SaaS & Consumer Apps',
-        period: 'Jan 2020 – Feb 2020',
-        url: null,
-        domain: null,
-        image: null,
-        span: 'md:col-span-4',
-        summary: 'Interactive startup web app combining a high-converting landing page, quiz platform, and lead capture engine.',
-        highlights: [
-          'Engaging quiz and fantasy sports experiences built to drive user retention.',
-          'Lead handling system capturing and organizing early user signups.',
-          'Recognized for strategic product execution at an IIT Kharagpur startup.'
-        ]
-      }
-    ];
+      const grid = document.getElementById("projects-grid");
+      const modal = document.getElementById("project-modal");
+      const modalBody = document.getElementById("modal-body");
+      const closeModalBtn = document.getElementById("close-modal");
 
-    const grid = document.getElementById('projects-grid');
-    const modal = document.getElementById('project-modal');
-    const modalBody = document.getElementById('modal-body');
-    const closeModalBtn = document.getElementById('close-modal');
-
-    function renderMedia(project, isModal = false) {
-      const heightClass = isModal ? 'h-60 sm:h-80' : (project.image ? 'h-64 sm:h-72 lg:h-80' : 'h-44');
-      if (project.image) {
-        return `
+      function renderMedia(project, isModal = false) {
+        const heightClass = isModal
+          ? "h-60 sm:h-80"
+          : project.image
+          ? "h-64 sm:h-72 lg:h-80"
+          : "h-44";
+        if (project.image) {
+          return `
           <div class="art-frame relative ${heightClass} w-full overflow-hidden bg-obsidian border-b border-antique/30">
-            <img src="${project.image}" alt="${project.name}" class="w-full h-full object-cover object-top transition-transform duration-700 ease-out ${isModal ? '' : 'group-hover:scale-105'}" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <img src="${project.image}" alt="${
+            project.name
+          }" class="w-full h-full object-cover object-top transition-transform duration-700 ease-out ${
+            isModal ? "" : "group-hover:scale-105"
+          }" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
             <div class="hidden absolute inset-0 flex flex-col items-center justify-center bg-charcoal p-6 text-center">
-              <span class="font-mono text-[10px] tracking-[0.26em] uppercase text-gold mb-2">${project.categoryLabel}</span>
-              <span class="font-display font-bold text-2xl uppercase text-ivory">${project.name}</span>
+              <span class="font-mono text-[10px] tracking-[0.26em] uppercase text-gold mb-2">${
+                project.categoryLabel
+              }</span>
+              <span class="font-display font-bold text-2xl uppercase text-ivory">${
+                project.name
+              }</span>
             </div>
           </div>
         `;
-      }
-      return `
+        }
+        return `
         <div class="relative ${heightClass} w-full overflow-hidden bg-obsidian border-b border-antique/30 flex flex-col justify-between p-6">
           <div class="flex items-center justify-between">
             <span class="font-mono text-[10px] tracking-[0.24em] uppercase text-gold">${project.categoryLabel}</span>
@@ -890,12 +1467,21 @@
           </div>
         </div>
       `;
-    }
+      }
 
-    function renderProjects(filter = 'all') {
-      const list = filter === 'all' ? projectsData : projectsData.filter(p => p.category === filter);
-      grid.innerHTML = list.map((project, idx) => `
-        <article data-id="${project.id}" class="project-card reveal-scale hover-target ${filter === 'all' ? project.span : 'md:col-span-6'} group relative cursor-pointer bg-surface border border-antique/35 hover:border-gold transition-colors flex flex-col overflow-hidden">
+      function renderProjects(filter = "all") {
+        const list =
+          filter === "all"
+            ? projectsData
+            : projectsData.filter((p) => p.category === filter);
+        grid.innerHTML = list
+          .map(
+            (project, idx) => `
+        <article data-id="${
+          project.id
+        }" class="project-card reveal-scale hover-target ${
+              filter === "all" ? project.span : "md:col-span-6"
+            } group relative cursor-pointer bg-surface border border-antique/35 hover:border-gold transition-colors flex flex-col overflow-hidden">
           <span class="reticle-tl z-20"></span><span class="reticle-br z-20"></span>
           ${renderMedia(project, false)}
           <div class="p-6 sm:p-7 flex flex-col flex-1 justify-between">
@@ -903,18 +1489,28 @@
               <div class="flex items-start justify-between gap-3">
                 <div>
                   <div class="font-mono text-[10px] tracking-[0.22em] uppercase text-gold/80 mb-1.5">
-                    ${String(idx + 1).padStart(2, '0')} // ${project.period}
+                    ${String(idx + 1).padStart(2, "0")} // ${project.period}
                   </div>
-                  <h3 class="font-display font-bold text-xl sm:text-2xl text-ivory group-hover:text-gold transition-colors leading-snug">${project.name}</h3>
+                  <h3 class="font-display font-bold text-xl sm:text-2xl text-ivory group-hover:text-gold transition-colors leading-snug">${
+                    project.name
+                  }</h3>
                 </div>
-                ${project.url ? `
+                ${
+                  project.url
+                    ? `
                   <a href="${project.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="shrink-0 font-mono text-[10px] tracking-[0.14em] text-gold hover:text-obsidian hover:bg-gold border border-antique/60 px-2.5 py-1.5 transition-colors">
                     ${project.domain} ↗
                   </a>
-                ` : ''}
+                `
+                    : ""
+                }
               </div>
-              <div class="font-mono text-[10px] tracking-[0.16em] uppercase text-ivory/50 mt-2">${project.role}</div>
-              <p class="text-sm text-ivory/72 leading-relaxed font-light mt-4">${project.summary}</p>
+              <div class="font-mono text-[10px] tracking-[0.16em] uppercase text-ivory/50 mt-2">${
+                project.role
+              }</div>
+              <p class="text-sm text-ivory/72 leading-relaxed font-light mt-4">${
+                project.summary
+              }</p>
             </div>
 
             <div class="mt-7 pt-4 border-t border-antique/20 flex items-center justify-between font-mono text-[10px] tracking-[0.22em] uppercase text-gold">
@@ -923,47 +1519,64 @@
             </div>
           </div>
         </article>
-      `).join('');
+      `
+          )
+          .join("");
 
-      document.querySelectorAll('.project-card').forEach(card => {
-        card.addEventListener('click', () => openModal(card.dataset.id));
-      });
-
-      // Animate cards on filter switch
-      if (window.anime) {
-        window.anime.animate('.project-card', {
-          opacity: [0, 1],
-          translateY: [28, 0],
-          scale: [0.97, 1],
-          duration: 650,
-          delay: window.anime.stagger(70),
-          ease: 'outExpo'
+        document.querySelectorAll(".project-card").forEach((card) => {
+          card.addEventListener("click", () => openModal(card.dataset.id));
         });
-      }
-    }
 
-    function openModal(id) {
-      const project = projectsData.find(p => p.id === id);
-      if (!project) return;
-      modalBody.innerHTML = `
+        // Animate cards on filter switch
+        if (window.anime) {
+          window.anime.animate(".project-card", {
+            opacity: [0, 1],
+            translateY: [28, 0],
+            scale: [0.97, 1],
+            duration: 650,
+            delay: window.anime.stagger(70),
+            ease: "outExpo",
+          });
+        }
+      }
+
+      function openModal(id) {
+        const project = projectsData.find((p) => p.id === id);
+        if (!project) return;
+        modalBody.innerHTML = `
         ${renderMedia(project, true)}
         <div class="p-7 sm:p-10">
           <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <span class="font-mono text-[10px] tracking-[0.24em] uppercase text-gold">${project.categoryLabel} // ${project.period}</span>
-              <h3 class="font-display font-bold text-2xl sm:text-4xl text-ivory mt-2">${project.name}</h3>
+              <span class="font-mono text-[10px] tracking-[0.24em] uppercase text-gold">${
+                project.categoryLabel
+              } // ${project.period}</span>
+              <h3 class="font-display font-bold text-2xl sm:text-4xl text-ivory mt-2">${
+                project.name
+              }</h3>
             </div>
-            ${project.url ? `
+            ${
+              project.url
+                ? `
               <a href="${project.url}" target="_blank" rel="noopener noreferrer" class="hover-target px-5 py-2.5 border border-gold text-gold hover:bg-gold hover:text-obsidian transition-colors font-mono text-[11px] tracking-[0.18em] uppercase">
                 Visit ${project.domain} ↗
               </a>
-            ` : ''}
+            `
+                : ""
+            }
           </div>
-          <p class="text-sm sm:text-base text-ivory/80 leading-relaxed font-light mt-6">${project.summary}</p>
+          <p class="text-sm sm:text-base text-ivory/80 leading-relaxed font-light mt-6">${
+            project.summary
+          }</p>
           <div class="mt-8">
             <div class="font-mono text-[10px] tracking-[0.24em] uppercase text-gold mb-4">Standout Product Highlights</div>
             <ul class="space-y-3 text-sm text-ivory/80 font-light">
-              ${project.highlights.map(h => `<li class="flex gap-3.5"><span class="text-gold font-mono">■</span><span>${h}</span></li>`).join('')}
+              ${project.highlights
+                .map(
+                  (h) =>
+                    `<li class="flex gap-3.5"><span class="text-gold font-mono">■</span><span>${h}</span></li>`
+                )
+                .join("")}
             </ul>
           </div>
           <div class="mt-10 pt-6 border-t border-antique/25 flex justify-end">
@@ -973,284 +1586,314 @@
           </div>
         </div>
       `;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        document.body.style.overflow = "hidden";
 
-      const cta = document.getElementById('modal-contact-cta');
-      if (cta) cta.addEventListener('click', closeModal);
-    }
-
-    function closeModal() {
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.body.style.overflow = '';
-    }
-
-    closeModalBtn.addEventListener('click', closeModal);
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeModal();
-    });
-
-    // Filters
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach(b => {
-          b.classList.remove('bg-gold', 'text-obsidian', 'border-gold');
-          b.classList.add('border-antique/50', 'text-ivory/75');
-        });
-        btn.classList.add('bg-gold', 'text-obsidian', 'border-gold');
-        btn.classList.remove('border-antique/50', 'text-ivory/75');
-        renderProjects(btn.dataset.filter);
-      });
-    });
-
-    // Mobile Menu
-    const mobileBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-    mobileMenu.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-    });
-
-    // Custom Architectural Cursor
-    const cursor = document.getElementById('cursor');
-    const cursorDot = document.getElementById('cursor-dot');
-    if (window.matchMedia('(pointer: fine)').matches && cursor && cursorDot) {
-      let mx = 0, my = 0, cx = 0, cy = 0;
-      window.addEventListener('mousemove', (e) => {
-        mx = e.clientX;
-        my = e.clientY;
-        cursorDot.style.left = mx + 'px';
-        cursorDot.style.top = my + 'px';
-      });
-      function tickCursor() {
-        cx += (mx - cx) * 0.16;
-        cy += (my - cy) * 0.16;
-        cursor.style.left = cx + 'px';
-        cursor.style.top = cy + 'px';
-        requestAnimationFrame(tickCursor);
+        const cta = document.getElementById("modal-contact-cta");
+        if (cta) cta.addEventListener("click", closeModal);
       }
-      tickCursor();
-      document.addEventListener('mouseover', (e) => {
-        if (e.target.closest('a, button, .hover-target')) {
-          cursor.classList.add('is-hovering');
-        } else {
-          cursor.classList.remove('is-hovering');
-        }
-      });
-    }
 
-    // Live Scroll HUD & Progress Bar
-    const hudPct = document.getElementById('hud-pct');
-    const hudSection = document.getElementById('hud-section');
-    const sectionMap = [
-      { id: 'top', label: '00 // INTRO' },
-      { id: 'manifesto', label: '00 // MANIFESTO' },
-      { id: 'work', label: '01 // ARCHIVE' },
-      { id: 'services', label: '02 // SERVICES' },
-      { id: 'capabilities', label: '03 // CRAFT' },
-      { id: 'credentials', label: '04 // TRACK RECORD' },
-      { id: 'contact', label: '05 // CONTACT' },
-    ];
-    window.addEventListener('scroll', () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop / docHeight) * 100)) : 0;
-      document.getElementById('scroll-progress').style.width = `${pct}%`;
-      if (hudPct) hudPct.textContent = `${String(pct).padStart(2, '0')}%`;
-      if (hudSection) {
-        let current = sectionMap[0].label;
-        for (const s of sectionMap) {
-          const el = document.getElementById(s.id);
-          if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.45) {
-            current = s.label;
+      function closeModal() {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        document.body.style.overflow = "";
+      }
+
+      closeModalBtn.addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeModal();
+      });
+
+      // Filters
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".filter-btn").forEach((b) => {
+            b.classList.remove("bg-gold", "text-obsidian", "border-gold");
+            b.classList.add("border-antique/50", "text-ivory/75");
+          });
+          btn.classList.add("bg-gold", "text-obsidian", "border-gold");
+          btn.classList.remove("border-antique/50", "text-ivory/75");
+          renderProjects(btn.dataset.filter);
+        });
+      });
+
+      // Mobile Menu
+      const mobileBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      mobileBtn.addEventListener("click", () =>
+        mobileMenu.classList.toggle("hidden")
+      );
+      mobileMenu.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+      });
+
+      // Custom Architectural Cursor
+      const cursor = document.getElementById("cursor");
+      const cursorDot = document.getElementById("cursor-dot");
+      if (window.matchMedia("(pointer: fine)").matches && cursor && cursorDot) {
+        let mx = 0,
+          my = 0,
+          cx = 0,
+          cy = 0;
+        window.addEventListener("mousemove", (e) => {
+          mx = e.clientX;
+          my = e.clientY;
+          cursorDot.style.left = mx + "px";
+          cursorDot.style.top = my + "px";
+        });
+        function tickCursor() {
+          cx += (mx - cx) * 0.16;
+          cy += (my - cy) * 0.16;
+          cursor.style.left = cx + "px";
+          cursor.style.top = cy + "px";
+          requestAnimationFrame(tickCursor);
+        }
+        tickCursor();
+        document.addEventListener("mouseover", (e) => {
+          if (e.target.closest("a, button, .hover-target")) {
+            cursor.classList.add("is-hovering");
+          } else {
+            cursor.classList.remove("is-hovering");
           }
-        }
-        hudSection.textContent = current;
+        });
       }
-    });
 
-    // Initialize Projects
-    renderProjects('all');
-
-    // =========================================================================
-    // ANIME.JS V4: TOP-TO-BOTTOM SCROLL CHOREOGRAPHY
-    // =========================================================================
-    try {
-      if (window.anime) {
-        const { animate, svg, stagger, onScroll } = window.anime;
-
-        // 1. Hero Opening Sequence (SVG draw + kinetic typography mask reveal)
-        if (svg && typeof svg.createDrawable === 'function') {
-          animate(svg.createDrawable('.drawable-path'), {
-            draw: ['0 0', '0 1'],
-            ease: 'inOutQuad',
-            duration: 1900,
-            delay: stagger(110),
-          });
-        }
-
-        if (svg && typeof svg.createMotionPath === 'function') {
-          animate('#pulse-1', {
-            ease: 'linear', duration: 7500, loop: true,
-            ...svg.createMotionPath('#rail-1')
-          });
-          animate('#pulse-2', {
-            ease: 'linear', duration: 9200, loop: true,
-            ...svg.createMotionPath('#rail-2')
-          });
-          animate('#pulse-3', {
-            ease: 'linear', duration: 11200, loop: true,
-            ...svg.createMotionPath('#rail-3')
-          });
-        }
-
-        animate('.hero-line', {
-          translateY: ['105%', '0%'],
-          duration: 1100,
-          delay: stagger(140, { start: 180 }),
-          ease: 'outExpo'
-        });
-        animate('.hero-stagger', {
-          opacity: [0, 1],
-          translateY: [24, 0],
-          duration: 900,
-          delay: stagger(120, { start: 420 }),
-          ease: 'outExpo'
-        });
-
-        // 2. Scroll-Linked Hero Aperture Parallax & Copy Drift
-        if (typeof onScroll === 'function') {
-          animate('#hero-aperture', {
-            rotate: 55,
-            scale: 1.18,
-            ease: 'linear',
-            autoplay: onScroll({
-              target: '#top',
-              enter: 'top top',
-              leave: 'bottom top',
-              sync: 0.7
-            })
-          });
-
-          animate('#hero-copy', {
-            translateY: 95,
-            opacity: 0.2,
-            ease: 'linear',
-            autoplay: onScroll({
-              target: '#top',
-              enter: 'top top',
-              leave: 'bottom top',
-              sync: 0.7
-            })
-          });
-
-          // 3. Kinetic Manifesto Horizontal Drift Rows (Scroll-Linked)
-          animate('#drift-row-1', {
-            translateX: ['-4%', '-26%'],
-            ease: 'linear',
-            autoplay: onScroll({
-              target: '#manifesto',
-              enter: 'top bottom',
-              leave: 'bottom top',
-              sync: 0.65
-            })
-          });
-          animate('#drift-row-2', {
-            translateX: ['-8%', '10%'],
-            ease: 'linear',
-            autoplay: onScroll({
-              target: '#manifesto',
-              enter: 'top bottom',
-              leave: 'bottom top',
-              sync: 0.65
-            })
-          });
-
-          // 4. Giant Background Section Numerals Parallax
-          ['#bg-num-01', '#bg-num-02', '#bg-num-04'].forEach((sel) => {
-            const el = document.querySelector(sel);
-            if (!el) return;
-            animate(el, {
-              translateY: [-40, 80],
-              ease: 'linear',
-              autoplay: onScroll({
-                target: el.parentElement,
-                enter: 'top bottom',
-                leave: 'bottom top',
-                sync: 0.8
-              })
-            });
-          });
-        }
-
-        // 5. Scroll-Triggered Reveals (IntersectionObserver + Anime.js v4)
-        const revealObserver = new IntersectionObserver((entries, obs) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            const el = entry.target;
-            if (el.classList.contains('reveal-up')) {
-              animate(el, {
-                opacity: [0, 1],
-                translateY: [42, 0],
-                duration: 900,
-                ease: 'outExpo'
-              });
-            } else if (el.classList.contains('reveal-scale')) {
-              animate(el, {
-                opacity: [0, 1],
-                translateY: [32, 0],
-                scale: [0.95, 1],
-                duration: 850,
-                ease: 'outExpo'
-              });
-            } else if (el.classList.contains('draw-rule')) {
-              animate(el, {
-                scaleX: [0, 1],
-                duration: 1100,
-                ease: 'inOutExpo'
-              });
+      // Live Scroll HUD & Progress Bar
+      const hudPct = document.getElementById("hud-pct");
+      const hudSection = document.getElementById("hud-section");
+      const sectionMap = [
+        { id: "top", label: "00 // INTRO" },
+        { id: "manifesto", label: "00 // MANIFESTO" },
+        { id: "work", label: "01 // ARCHIVE" },
+        { id: "services", label: "02 // SERVICES" },
+        { id: "capabilities", label: "03 // CRAFT" },
+        { id: "credentials", label: "04 // TRACK RECORD" },
+        { id: "contact", label: "05 // CONTACT" },
+      ];
+      window.addEventListener("scroll", () => {
+        const scrollTop = window.scrollY;
+        const docHeight =
+          document.documentElement.scrollHeight - window.innerHeight;
+        const pct =
+          docHeight > 0
+            ? Math.min(100, Math.round((scrollTop / docHeight) * 100))
+            : 0;
+        document.getElementById("scroll-progress").style.width = `${pct}%`;
+        if (hudPct) hudPct.textContent = `${String(pct).padStart(2, "0")}%`;
+        if (hudSection) {
+          let current = sectionMap[0].label;
+          for (const s of sectionMap) {
+            const el = document.getElementById(s.id);
+            if (
+              el &&
+              el.getBoundingClientRect().top <= window.innerHeight * 0.45
+            ) {
+              current = s.label;
             }
-            obs.unobserve(el);
-          });
-        }, { threshold: 0.14 });
-
-        document.querySelectorAll('.reveal-up, .reveal-scale, .draw-rule').forEach((el) => {
-          revealObserver.observe(el);
-        });
-
-        // 6. Monumental Metric Counters on Scroll
-        const counterObserver = new IntersectionObserver((entries, obs) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            const el = entry.target;
-            const target = parseInt(el.dataset.target, 10) || 0;
-            const obj = { val: 0 };
-            animate(obj, {
-              val: target,
-              duration: 1600,
-              ease: 'outExpo',
-              onUpdate: () => {
-                el.textContent = Math.round(obj.val);
-              }
-            });
-            obs.unobserve(el);
-          });
-        }, { threshold: 0.4 });
-
-        document.querySelectorAll('.counter').forEach((el) => counterObserver.observe(el));
-      }
-    } catch (err) {
-      console.warn('Anime.js choreography skipped:', err);
-      document.querySelectorAll('.reveal-up, .reveal-scale, .draw-rule').forEach((el) => {
-        el.style.opacity = '1';
-        el.style.transform = 'none';
+          }
+          hudSection.textContent = current;
+        }
       });
-    }
-  </script>
-</body>
+
+      // Initialize Projects
+      renderProjects("all");
+
+      // =========================================================================
+      // ANIME.JS V4: TOP-TO-BOTTOM SCROLL CHOREOGRAPHY
+      // =========================================================================
+      try {
+        if (window.anime) {
+          const { animate, svg, stagger, onScroll } = window.anime;
+
+          // 1. Hero Opening Sequence (SVG draw + kinetic typography mask reveal)
+          if (svg && typeof svg.createDrawable === "function") {
+            animate(svg.createDrawable(".drawable-path"), {
+              draw: ["0 0", "0 1"],
+              ease: "inOutQuad",
+              duration: 1900,
+              delay: stagger(110),
+            });
+          }
+
+          if (svg && typeof svg.createMotionPath === "function") {
+            animate("#pulse-1", {
+              ease: "linear",
+              duration: 7500,
+              loop: true,
+              ...svg.createMotionPath("#rail-1"),
+            });
+            animate("#pulse-2", {
+              ease: "linear",
+              duration: 9200,
+              loop: true,
+              ...svg.createMotionPath("#rail-2"),
+            });
+            animate("#pulse-3", {
+              ease: "linear",
+              duration: 11200,
+              loop: true,
+              ...svg.createMotionPath("#rail-3"),
+            });
+          }
+
+          animate(".hero-line", {
+            translateY: ["105%", "0%"],
+            duration: 1100,
+            delay: stagger(140, { start: 180 }),
+            ease: "outExpo",
+          });
+          animate(".hero-stagger", {
+            opacity: [0, 1],
+            translateY: [24, 0],
+            duration: 900,
+            delay: stagger(120, { start: 420 }),
+            ease: "outExpo",
+          });
+
+          // 2. Scroll-Linked Hero Aperture Parallax & Copy Drift
+          if (typeof onScroll === "function") {
+            animate("#hero-aperture", {
+              rotate: 55,
+              scale: 1.18,
+              ease: "linear",
+              autoplay: onScroll({
+                target: "#top",
+                enter: "top top",
+                leave: "bottom top",
+                sync: 0.7,
+              }),
+            });
+
+            animate("#hero-copy", {
+              translateY: 95,
+              opacity: 0.2,
+              ease: "linear",
+              autoplay: onScroll({
+                target: "#top",
+                enter: "top top",
+                leave: "bottom top",
+                sync: 0.7,
+              }),
+            });
+
+            // 3. Kinetic Manifesto Horizontal Drift Rows (Scroll-Linked)
+            animate("#drift-row-1", {
+              translateX: ["-4%", "-26%"],
+              ease: "linear",
+              autoplay: onScroll({
+                target: "#manifesto",
+                enter: "top bottom",
+                leave: "bottom top",
+                sync: 0.65,
+              }),
+            });
+            animate("#drift-row-2", {
+              translateX: ["-8%", "10%"],
+              ease: "linear",
+              autoplay: onScroll({
+                target: "#manifesto",
+                enter: "top bottom",
+                leave: "bottom top",
+                sync: 0.65,
+              }),
+            });
+
+            // 4. Giant Background Section Numerals Parallax
+            ["#bg-num-01", "#bg-num-02", "#bg-num-04"].forEach((sel) => {
+              const el = document.querySelector(sel);
+              if (!el) return;
+              animate(el, {
+                translateY: [-40, 80],
+                ease: "linear",
+                autoplay: onScroll({
+                  target: el.parentElement,
+                  enter: "top bottom",
+                  leave: "bottom top",
+                  sync: 0.8,
+                }),
+              });
+            });
+          }
+
+          // 5. Scroll-Triggered Reveals (IntersectionObserver + Anime.js v4)
+          const revealObserver = new IntersectionObserver(
+            (entries, obs) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                if (el.classList.contains("reveal-up")) {
+                  animate(el, {
+                    opacity: [0, 1],
+                    translateY: [42, 0],
+                    duration: 900,
+                    ease: "outExpo",
+                  });
+                } else if (el.classList.contains("reveal-scale")) {
+                  animate(el, {
+                    opacity: [0, 1],
+                    translateY: [32, 0],
+                    scale: [0.95, 1],
+                    duration: 850,
+                    ease: "outExpo",
+                  });
+                } else if (el.classList.contains("draw-rule")) {
+                  animate(el, {
+                    scaleX: [0, 1],
+                    duration: 1100,
+                    ease: "inOutExpo",
+                  });
+                }
+                obs.unobserve(el);
+              });
+            },
+            { threshold: 0.14 }
+          );
+
+          document
+            .querySelectorAll(".reveal-up, .reveal-scale, .draw-rule")
+            .forEach((el) => {
+              revealObserver.observe(el);
+            });
+
+          // 6. Monumental Metric Counters on Scroll
+          const counterObserver = new IntersectionObserver(
+            (entries, obs) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                const target = parseInt(el.dataset.target, 10) || 0;
+                const obj = { val: 0 };
+                animate(obj, {
+                  val: target,
+                  duration: 1600,
+                  ease: "outExpo",
+                  onUpdate: () => {
+                    el.textContent = Math.round(obj.val);
+                  },
+                });
+                obs.unobserve(el);
+              });
+            },
+            { threshold: 0.4 }
+          );
+
+          document
+            .querySelectorAll(".counter")
+            .forEach((el) => counterObserver.observe(el));
+        }
+      } catch (err) {
+        console.warn("Anime.js choreography skipped:", err);
+        document
+          .querySelectorAll(".reveal-up, .reveal-scale, .draw-rule")
+          .forEach((el) => {
+            el.style.opacity = "1";
+            el.style.transform = "none";
+          });
+      }
+    </script>
+  </body>
 </html>
